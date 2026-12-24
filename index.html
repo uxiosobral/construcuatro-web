@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construcuatro — Construcción y promoción de viviendas</title>
+  <meta name="claude:search" content="Web de una sola página para una constructora y promotora de viviendas de Pontevedra, con estética futurista en azul marino. Incluye una ciudad 3D animada en líneas, promociones en venta con fotos, inmuebles en venta y alquiler, el parking Campolongo, un generador de planos de vivienda y datos de contacto." />
+  <meta name="description" content="Construcuatro S.A. Construcción y promoción de viviendas en Pontevedra desde 1991. Viviendas, oficinas, locales y garajes en venta y alquiler." />
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="theme-color" content="#03131f" />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader__mark" src="assets/img/isotipo.png" alt="" width="120" height="120" />
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__txt mono">Cargando estructura <b id="loaderPct">0</b>%</div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Construcuatro, inicio">
+      <img src="assets/img/logo-blanco.png" alt="construcuatro" width="141" height="25" />
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#promociones">Promociones</a>
+      <a href="#inmuebles">Inmuebles</a>
+      <a href="#parking">Parking</a>
+      <a href="#distribucion">Tu vivienda</a>
+    </nav>
+    <a href="#contacto" class="btn btn--ghost nav__cta magnetic">Contacto</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="city" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__hud mono" aria-hidden="true">
+        <span>Pontevedra</span>
+        <span>42.4336° N · 8.6475° W</span>
+        <span id="hudTime">--:--:--</span>
+      </div>
+      <div class="hero__content">
+        <p class="eyebrow mono"><span class="dot"></span> Pontevedra · Desde 1991</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Construimos</span></span>
+          <span class="line"><span>hogares hechos</span></span>
+          <span class="line"><span class="accent glitch" data-text="para durar.">para durar.</span></span>
+        </h1>
+        <p class="hero__lead">Construcción y promoción de viviendas desde 1991, con las mejores calidades y un servicio de postventa cercano y personalizado.</p>
+        <div class="hero__actions">
+          <a href="#promociones" class="btn btn--solid magnetic">Viviendas en venta <i>→</i></a>
+          <a href="#contacto" class="btn btn--ghost magnetic">Contactar</a>
+        </div>
+      </div>
+      <div class="hero__scroll mono" aria-hidden="true"><span></span>Scroll</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Construcción</span><span>✦</span><span>Promoción</span><span>✦</span><span>Venta</span><span>✦</span><span>Alquiler</span><span>✦</span><span>Postventa</span><span>✦</span><span>Pontevedra · Vigo · Sanxenxo · Oviedo · Málaga</span><span>✦</span>
+        <span>Construcción</span><span>✦</span><span>Promoción</span><span>✦</span><span>Venta</span><span>✦</span><span>Alquiler</span><span>✦</span><span>Postventa</span><span>✦</span><span>Pontevedra · Vigo · Sanxenxo · Oviedo · Málaga</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- NOSOTROS -->
+    <section class="section" id="nosotros">
+      <div class="about">
+        <div class="section__head">
+          <p class="label mono">[01] — Nosotros</p>
+          <h2 class="reveal">Más de tres décadas<br /><span class="muted">levantando ciudad.</span></h2>
+        </div>
+        <div class="about__text">
+          <p class="reveal">Construcuatro, S.A. desarrolla su actividad principal en la construcción y promoción de viviendas, su venta y su postventa. También realiza obras de promociones privadas, urbanización e instalaciones industriales.</p>
+          <p class="reveal">Fundada en 1991, la empresa crece por el territorio nacional con un principio que nunca pierde de vista: la prudencia.</p>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar tilt reveal">
+          <span class="pillar__n mono">Calidad</span>
+          <h3>Viviendas acogedoras</h3>
+          <p>Hogares y oficinas con buenas calidades, pensados para las familias que los van a vivir.</p>
+          <svg class="pillar__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V24L32 8l24 16v32H8z M24 56V36h16v20"/></svg>
+        </article>
+        <article class="pillar tilt reveal">
+          <span class="pillar__n mono">Postventa</span>
+          <h3>Seguimos a tu lado</h3>
+          <p>Un servicio de postventa en el que nuestros clientes se sienten atendidos después de la entrega.</p>
+          <svg class="pillar__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 36l12 12 28-30"/><circle cx="32" cy="32" r="26"/></svg>
+        </article>
+        <article class="pillar tilt reveal">
+          <span class="pillar__n mono">Cercanía</span>
+          <h3>Atención personal</h3>
+          <p>Relaciones comerciales estables y cercanas, con el apoyo de nuestros asesores en cada paso.</p>
+          <svg class="pillar__icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="22" r="9"/><circle cx="44" cy="26" r="7"/><path d="M6 54c2-12 10-18 18-18s16 6 18 18M38 40c8 0 16 4 18 14"/></svg>
+        </article>
+        <article class="pillar tilt reveal">
+          <span class="pillar__n mono">Solidez</span>
+          <h3>Principio de prudencia</h3>
+          <p>Crecimiento sostenido y una reputación de fiabilidad en cada ciudad en la que estamos.</p>
+          <svg class="pillar__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56h48M14 56V30M26 56V20M38 56V26M50 56V12"/></svg>
+        </article>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal"><b class="count" data-to="1991" data-plain="1">0</b><span>Año de fundación</span></div>
+        <div class="stat reveal"><b class="count" data-to="40" data-prefix="+">0</b><span>Promociones</span></div>
+        <div class="stat reveal"><b class="count" data-to="3">0</b><span>Comunidades: Galicia, Asturias y Andalucía</span></div>
+        <div class="stat reveal"><b class="count" data-to="718">0</b><span>Plazas en el Parking Campolongo</span></div>
+      </div>
+    </section>
+
+    <!-- PROMOCIONES -->
+    <section class="section projects" id="promociones">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="label mono">[02] — Promociones</p>
+          <h2 class="reveal">Viviendas en venta<br /><span class="muted">y obras realizadas.</span></h2>
+        </div>
+        <div class="filters mono" role="tablist" aria-label="Filtrar promociones">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+          <button class="filter" data-filter="venta" role="tab" aria-selected="false">En venta</button>
+          <button class="filter" data-filter="obra" role="tab" aria-selected="false">Obras realizadas</button>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <p class="source mono">Fotos e información: <a href="https://construcuatro.com/project-type/obras/" target="_blank" rel="noopener">construcuatro.com</a></p>
+    </section>
+
+    <!-- INMUEBLES -->
+    <section class="section estate" id="inmuebles">
+      <div class="section__head">
+        <p class="label mono">[03] — Inmuebles</p>
+        <h2 class="reveal">Oficinas, locales y garajes<br /><span class="muted">en venta y alquiler.</span></h2>
+      </div>
+      <div class="estate__grid">
+        <article class="estate__col reveal">
+          <h3>Oficinas</h3>
+          <ul><li>Edificio Castelao <em class="mono">Vigo</em></li><li>Edificio Los Llorones <em class="mono">Vigo</em></li></ul>
+          <div class="estate__links mono"><a href="https://construcuatro.com/project-type/oficinas-venta/" target="_blank" rel="noopener">Venta ↗</a><a href="https://construcuatro.com/project-type/oficinas-alquiler/" target="_blank" rel="noopener">Alquiler ↗</a></div>
+        </article>
+        <article class="estate__col reveal">
+          <h3>Locales</h3>
+          <ul><li>Edificio Reyes Católicos <em class="mono">Oviedo</em></li><li>Edificio Alexandre Bóveda <em class="mono">Pontevedra</em></li><li>Edificio Quevedo <em class="mono">Pontevedra</em></li><li>Edificio Sirena <em class="mono">Sanxenxo</em></li><li>Complejo Campolongo <em class="mono">Pontevedra</em></li><li class="more">y más edificios</li></ul>
+          <div class="estate__links mono"><a href="https://construcuatro.com/project-type/locales-venta/" target="_blank" rel="noopener">Venta ↗</a><a href="https://construcuatro.com/project-type/locales-alquiler/" target="_blank" rel="noopener">Alquiler ↗</a></div>
+        </article>
+        <article class="estate__col reveal">
+          <h3>Garajes</h3>
+          <ul><li>Edificio Sirena <em class="mono">Sanxenxo</em></li><li>Edificio Mimoseira <em class="mono">Sanxenxo</em></li><li>Complejo Campolongo <em class="mono">Pontevedra</em></li></ul>
+          <div class="estate__links mono"><a href="https://construcuatro.com/project-type/garajes-venta/" target="_blank" rel="noopener">Venta ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PARKING -->
+    <section class="section tech" id="parking">
+      <div class="tech__grid">
+        <div class="tech__text">
+          <p class="label mono">[04] — Parking Campolongo</p>
+          <h2 class="reveal">718 plazas en<br /><span class="muted">el corazón de Pontevedra.</span></h2>
+          <p class="reveal">El aparcamiento subterráneo de Campolongo es el segundo más grande de la ciudad. Tiene 3 plantas y, además de sus plazas de uso rotatorio, cuenta con 350 plazas destinadas a viviendas.</p>
+          <ul class="tech__list">
+            <li class="reveal"><span class="mono">Entrada</span> Calle Eduardo Blanco Amor.</li>
+            <li class="reveal"><span class="mono">Horario</span> Lunes a viernes de 7:00 a 22:00 y sábados de 10:00 a 22:00. En agosto, de 7:00 a 15:00. Cerrado domingos y festivos.</li>
+            <li class="reveal"><span class="mono">Servicios</span> Préstamo de paraguas, equipo de arranque y sistema de inflado de ruedas.</li>
+            <li class="reveal"><span class="mono">Teléfono</span> <span><a href="tel:+34986898015">986 898 015</a> · <a href="tel:+34609309076">609 309 076</a></span></li>
+          </ul>
+        </div>
+        <div class="tech__panel">
+          <div class="panel__photo"><img src="assets/img/parking.jpg" alt="Entrada del Parking Campolongo" loading="lazy" /></div>
+          <div class="panel__head mono"><span class="dot"></span> Distribución de plazas · 3 plantas</div>
+          <div class="panel__row">
+            <div class="gauge" data-value="350" data-max="718"><svg viewBox="0 0 120 120"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>350</b><em>Viviendas</em></div>
+            <div class="gauge" data-value="147" data-max="718"><svg viewBox="0 0 120 120"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>147</b><em>Vehículos grandes</em></div>
+            <div class="gauge" data-value="66" data-max="718"><svg viewBox="0 0 120 120"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>66</b><em>Industriales</em></div>
+          </div>
+          <div class="plans">
+            <div class="plan"><span class="mono">Abono noches</span><b>70 €<small>/mes</small></b><p>L–V de 16:00 a 8:00. Sáb., dom. y festivos 24 h.</p></div>
+            <div class="plan"><span class="mono">Abono comercial</span><b>70 €<small>/mes</small></b><p>L–S de 7:00 a 22:00, excepto domingos y festivos.</p></div>
+            <div class="plan plan--hi"><span class="mono">Abono completo</span><b>85 €<small>/mes</small></b><p>24 horas.</p></div>
+          </div>
+          <p class="panel__note mono">IVA incluido · <a href="https://construcuatro.com/parking-campolongo/" target="_blank" rel="noopener">Contratar ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISTRIBUCIÓN -->
+    <section class="section config" id="distribucion">
+      <div class="section__head">
+        <p class="label mono">[05] — Tu vivienda</p>
+        <h2 class="reveal">Imagina tu distribución<br /><span class="muted">en tiempo real.</span></h2>
+      </div>
+      <div class="config__grid">
+        <form class="config__form" id="configForm" onsubmit="return false">
+          <fieldset>
+            <legend class="mono">Dormitorios</legend>
+            <div class="seg">
+              <label><input type="radio" name="beds" value="1" /><span>1</span></label>
+              <label><input type="radio" name="beds" value="2" /><span>2</span></label>
+              <label><input type="radio" name="beds" value="3" checked /><span>3</span></label>
+              <label><input type="radio" name="beds" value="4" /><span>4</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="mono">Superficie <output id="areaOut">95</output> m²</legend>
+            <input type="range" id="area" name="area" min="50" max="180" value="95" step="5" />
+          </fieldset>
+          <fieldset>
+            <legend class="mono">Zona</legend>
+            <div class="seg seg--wide">
+              <label><input type="radio" name="zone" value="pontevedra" checked /><span>Pontevedra</span></label>
+              <label><input type="radio" name="zone" value="malaga" /><span>Costa del Sol</span></label>
+              <label><input type="radio" name="zone" value="otra" /><span>Otra</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="mono">Extras</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="extra" value="terraza" checked /><span>Terraza</span></label>
+              <label><input type="checkbox" name="extra" value="garaje" checked /><span>Plaza de garaje</span></label>
+              <label><input type="checkbox" name="extra" value="trastero" /><span>Trastero</span></label>
+            </div>
+          </fieldset>
+          <a href="#contacto" class="btn btn--solid magnetic" id="configCta">Consultar disponibilidad <i>→</i></a>
+        </form>
+        <div class="config__preview">
+          <canvas id="plan" aria-label="Plano esquemático de la vivienda" role="img"></canvas>
+          <div class="config__result">
+            <div><span class="mono">Estancias</span><b id="rRooms">—</b></div>
+            <div><span class="mono">Baños</span><b id="rBaths">—</b></div>
+            <div><span class="mono">Promociones en la zona</span><b id="rZone">—</b></div>
+          </div>
+          <p class="config__note mono">Plano esquemático orientativo. Consulta los planos reales de cada promoción.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="section process" id="proceso">
+      <div class="section__head">
+        <p class="label mono">[06] — Cómo trabajamos</p>
+        <h2 class="reveal">De la primera visita<br /><span class="muted">a la postventa.</span></h2>
+      </div>
+      <ol class="timeline">
+        <li class="reveal"><span class="mono">Paso 1</span><h3>Asesoramiento</h3><p>Te escuchamos y te mostramos las viviendas que encajan contigo.</p></li>
+        <li class="reveal"><span class="mono">Paso 2</span><h3>Planos y calidades</h3><p>Revisamos juntos los planos y la memoria de calidades de cada promoción.</p></li>
+        <li class="reveal"><span class="mono">Paso 3</span><h3>Compra</h3><p>Te acompañamos en la reserva y la firma, sin sorpresas.</p></li>
+        <li class="reveal"><span class="mono">Paso 4</span><h3>Postventa</h3><p>Después de la entrega seguimos atendiéndote de forma personalizada.</p></li>
+      </ol>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contact" id="contacto">
+      <div class="contact__grid">
+        <div>
+          <p class="label mono">[07] — Contacto</p>
+          <h2 class="reveal big">Hablemos de<br /><span class="accent">tu próximo hogar.</span></h2>
+          <div class="contact__info">
+            <div><span class="mono">Oficinas centrales</span>Andrés Muruais nº 1 – 1º<br />36001 Pontevedra (España)</div>
+            <div><span class="mono">Teléfono</span><a href="tel:+34986851480">986 851 480</a></div>
+            <div><span class="mono">Email</span><a href="mailto:info@construcuatro.com">info@construcuatro.com</a></div>
+          </div>
+        </div>
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="field"><input id="f-name" name="name" required placeholder=" " autocomplete="name" /><label for="f-name">Nombre</label></div>
+          <div class="field"><input id="f-email" name="email" type="email" required placeholder=" " autocomplete="email" /><label for="f-email">Email</label></div>
+          <div class="field">
+            <select id="f-interest" name="interest" required>
+              <option value="" disabled selected hidden></option>
+              <option>Edificio Góngora · Pontevedra</option>
+              <option>Edificio Berceo · Pontevedra</option>
+              <option>Urbanización Casares Golf · Málaga</option>
+              <option>Urbanización Villa Matilde · Málaga</option>
+              <option>Oficinas, locales o garajes</option>
+              <option>Parking Campolongo</option>
+              <option>Otra consulta</option>
+            </select>
+            <label for="f-interest">Me interesa</label>
+          </div>
+          <div class="field"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg">Mensaje (opcional)</label></div>
+          <label class="check"><input type="checkbox" required name="privacy" /><span>He leído y acepto la <a href="https://construcuatro.com/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+          <button class="btn btn--solid btn--full magnetic" type="submit">Enviar consulta <i>→</i></button>
+          <p class="form__status mono" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">construcuatro</div>
+    <div class="footer__row mono">
+      <span>© <span id="year"></span> Construcuatro S.A.</span>
+      <span><a href="https://construcuatro.com/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://construcuatro.com/politica-de-privacidad/" target="_blank" rel="noopener">Privacidad</a> · <a href="https://construcuatro.com/politica-de-cookies/" target="_blank" rel="noopener">Cookies</a></span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
