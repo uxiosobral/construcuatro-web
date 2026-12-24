@@ -426,6 +426,17 @@ h2.big { font-size: clamp(44px, 7vw, 112px); margin-bottom: 48px; }
   .card__foot { flex-direction: column; gap: 6px; }
 }
 
+
+/* Portada en móvil: la ciudad arriba, el texto debajo */
+@media (max-width: 860px) {
+  .hero { padding-top: calc(38svh + 64px); align-items: flex-start; }
+  .hero__canvas { height: calc(38svh + 110px); bottom: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+            mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .hero::after { background: linear-gradient(to top, var(--bg) 0%, transparent 30%); }
+  .eyebrow { margin-bottom: 20px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }

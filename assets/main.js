@@ -456,8 +456,8 @@
       const yaw = (reduced ? 0.75 : 0.75 + Math.sin(t * 0.05) * 0.35) + mx * 0.5, pitch = 0.5 + my * 0.12, dist = 17;
       cam = {
         cs: Math.cos(yaw), sn: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch), dist,
-        fov: Math.min(W, H * 1.5) * (wide ? 1.12 : 1.45),
-        cx: W * (wide ? 0.68 : 0.5), cy: H * (wide ? 0.65 : 0.33),
+        fov: wide ? Math.min(W, H * 1.5) * 1.12 : Math.min(W * 1.15, H * 1.25),
+        cx: W * (wide ? 0.68 : 0.5), cy: H * (wide ? 0.65 : 0.6),
       };
       cam.wx = -dist * cam.cp * cam.sn; cam.wy = dist * cam.sp; cam.wz = -dist * cam.cp * cam.cs;
       ground();
@@ -479,7 +479,7 @@
         ctx.strokeStyle = rgba(ACC, 0.7); ctx.beginPath(); seg(p0, p1); ctx.stroke();
         ctx.fillStyle = rgba(ACC, 1); ctx.beginPath(); ctx.arc(p1[0], p1[1], 3, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = rgba(ACC, 0.4); ctx.beginPath(); ctx.arc(p1[0], p1[1], 7 + Math.sin(t * 3) * 2, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillText("EN VENTA", p1[0] + 12, p1[1] + 3);
+        if (wide) ctx.fillText("EN VENTA", p1[0] + 12, p1[1] + 3);
       }
     }
     requestAnimationFrame(frame);
