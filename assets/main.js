@@ -113,149 +113,373 @@
   clock(); setInterval(clock, 1000);
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------------- Hero: ciudad 3D en wireframe ---------------- */
+  /* ---------------- Hero: ciudad en construcción (wireframe) ---------------- */
   (function city() {
     const c = $("#city");
     let ctx, W, H;
-    const rand = rng(42);
-    const N = 9, S = 1;                 // grid N×N, cell size
-    const blds = [];
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-      if (rand() < 0.28) continue;
-      const d = Math.hypot(i - N / 2 + 0.5, j - N / 2 + 0.5);
-      const h = (0.6 + rand() * 3.4) * Math.max(0.35, 1.25 - d / 6);
-      const inset = 0.12 + rand() * 0.1;
-      blds.push({
-        x: (i - N / 2) * S + inset, z: (j - N / 2) * S + inset,
-        w: S - inset * 2, d: S - inset * 2, h,
-        delay: d * 0.12 + rand() * 0.4, hot: rand() < 0.12,
-      });
-    }
-    const particles = Array.from({ length: 70 }, () => ({
-      x: (rand() - 0.5) * N, z: (rand() - 0.5) * N, y: rand() * 5, v: 0.004 + rand() * 0.01,
-    }));
+    const rand = rng(1991);
+    const FH = 0.3;                       // altura de planta
+    const LINE = "226,238,246", ACC = "92,200,255", WARM = "255,205,140";
+    const BGF = "rgba(4,22,36,0.94)", ROOF = "rgba(8,33,52,0.96)", ROOF2 = "rgba(11,42,64,0.97)";
+    const items = [], blocks = [];
+    const BC = [-4.5, -1.5, 1.5, 4.5], BS = 2.4;
+    let id = 1;
 
-    let mx = 0, my = 0, tmx = 0, tmy = 0;
-    addEventListener("mousemove", (e) => {
-      tmx = e.clientX / innerWidth - 0.5;
-      tmy = e.clientY / innerHeight - 0.5;
+    for (const bx of BC) for (const bz of BC) {
+      blocks.push([bx - BS / 2, bz - BS / 2, bx + BS / 2, bz + BS / 2]);
+      const d = Math.hypot(bx, bz);
+      const delay = d * 0.1 + rand() * 0.3;
+      if (bx === 1.5 && bz === -1.5) {
+        const site = { type: "site", x0: bx - 1.0, z0: bz - 0.55, x1: bx + 0.6, z1: bz + 0.95, delay, id: id++ };
+        items.push(site);
+        items.push({ type: "crane", x: bx + 0.95, z: bz - 0.85, site, delay: delay + 0.2, id: id++ });
+        continue;
+      }
+      const central = d < 3.5, front = bx + bz < 0;   // manzanas delanteras más bajas para ver la obra
+      if (!central && rand() < 0.55) {
+        for (const [qx, qz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+          if (rand() < 0.15) continue;
+          const cx = bx + qx * 0.58, cz = bz + qz * 0.58;
+          const w = 0.62 + rand() * 0.25, dd = 0.62 + rand() * 0.25;
+          items.push({ type: "house", x0: cx - w / 2, z0: cz - dd / 2, x1: cx + w / 2, z1: cz + dd / 2,
+            floors: 2 + (rand() < 0.3 ? 1 : 0), ridgeX: w >= dd, delay: delay + rand() * 0.3, id: id++ });
+        }
+      } else if (rand() < 0.5) {
+        const floors = central && !front ? 6 + Math.floor(rand() * 5) : 3 + Math.floor(rand() * 3);
+        items.push({ type: "apt", x0: bx - 1.0, z0: bz - 0.9, x1: bx + 1.0, z1: bz + 0.9, floors, delay, id: id++, balc: rand() < 0.75, central });
+      } else {
+        for (const s of [-1, 1]) {
+          const floors = central && !front ? 5 + Math.floor(rand() * 6) : 3 + Math.floor(rand() * 3);
+          const cz = bz + s * 0.58;
+          items.push({ type: "apt", x0: bx - 0.95, z0: cz - 0.42, x1: bx + 0.95, z1: cz + 0.42, floors, delay: delay + rand() * 0.2, id: id++, balc: rand() < 0.65, central });
+        }
+      }
+    }
+    items.filter((b) => b.type === "apt" && b.central).sort((a, b) => b.floors - a.floors).slice(0, 2).forEach((b) => (b.hot = true));
+
+    // Árboles en las aceras
+    const ST = [-3, 0, 3];
+    for (const s of ST) for (let u = -5.6; u <= 5.6; u += 0.7) {
+      if (ST.some((v) => Math.abs(u - v) < 0.45)) continue;
+      for (const side of [-0.22, 0.22]) {
+        if (rand() < 0.5) items.push({ type: "tree", x: s + side, z: u, delay: 1.4 + rand(), id: id++ });
+        if (rand() < 0.5) items.push({ type: "tree", x: u, z: s + side, delay: 1.4 + rand(), id: id++ });
+      }
+    }
+    items.forEach((b) => {
+      if (b.x0 !== undefined) { b.cx = (b.x0 + b.x1) / 2; b.cz = (b.z0 + b.z1) / 2; }
+      else { b.cx = b.x; b.cz = b.z; }
     });
 
+    let mx = 0, my = 0, tmx = 0, tmy = 0;
+    addEventListener("mousemove", (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; });
     function resize() { ({ ctx, w: W, h: H } = fitCanvas(c)); }
     resize(); addEventListener("resize", resize);
-
-    const t0 = performance.now();
     let visible = true;
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(c);
 
-    function project(x, y, z, cam) {
-      // rotate around Y
-      const cs = Math.cos(cam.yaw), sn = Math.sin(cam.yaw);
-      let X = x * cs - z * sn, Z = x * sn + z * cs, Y = y;
-      // rotate around X (pitch)
-      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-      const Y2 = Y * cp - Z * sp; Z = Y * sp + Z * cp; Y = Y2;
-      Z += cam.dist;
+    const hsh = (a, b, k) => {
+      let h = Math.imul(a, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(k, 1274126177);
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    };
+    const rgba = (c3, a) => `rgba(${c3},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+    const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4);
+
+    let cam;
+    const P = (x, y, z) => {
+      const X = x * cam.cs - z * cam.sn, Zr = x * cam.sn + z * cam.cs;
+      const Y = y * cam.cp + Zr * cam.sp;
+      const Z = -y * cam.sp + Zr * cam.cp + cam.dist;
       const f = cam.fov / Z;
-      return [cam.cx + X * f, cam.cy - Y * f, Z];
+      return [cam.cx + X * f, cam.cy - Y * f];
+    };
+    const mv = (p) => ctx.moveTo(p[0], p[1]);
+    const ln = (p) => ctx.lineTo(p[0], p[1]);
+    const seg = (a, b) => { mv(a); ln(b); };
+    const quad = (pts) => { mv(pts[0]); for (let i = 1; i < pts.length; i++) ln(pts[i]); ctx.closePath(); };
+    const fillPoly = (pts, fill) => { ctx.beginPath(); quad(pts); ctx.fillStyle = fill; ctx.fill(); };
+
+    const sides = (b) => [
+      { k: 0, o: [b.x0, b.z0], d: [1, 0], L: b.x1 - b.x0, n: [0, -1] },
+      { k: 1, o: [b.x1, b.z0], d: [0, 1], L: b.z1 - b.z0, n: [1, 0] },
+      { k: 2, o: [b.x1, b.z1], d: [-1, 0], L: b.x1 - b.x0, n: [0, 1] },
+      { k: 3, o: [b.x0, b.z1], d: [0, -1], L: b.z1 - b.z0, n: [-1, 0] },
+    ];
+    const fp = (f, u, y, off = 0) => P(f.o[0] + f.d[0] * u + f.n[0] * off, y, f.o[1] + f.d[1] * u + f.n[1] * off);
+    const faceVis = (f) => {
+      const mxw = f.o[0] + f.d[0] * f.L / 2, mzw = f.o[1] + f.d[1] * f.L / 2;
+      return (cam.wx - mxw) * f.n[0] + (cam.wz - mzw) * f.n[1] > 0;
+    };
+
+    // Caja: paredes visibles + cubierta plana opcional
+    function shell(b, y0, y1, a, top = true) {
+      const F = sides(b).filter(faceVis);
+      for (const f of F) fillPoly([fp(f, 0, y0), fp(f, f.L, y0), fp(f, f.L, y1), fp(f, 0, y1)], BGF);
+      if (top) fillPoly([P(b.x0, y1, b.z0), P(b.x1, y1, b.z0), P(b.x1, y1, b.z1), P(b.x0, y1, b.z1)], ROOF);
+      ctx.beginPath();
+      for (const f of F) {
+        seg(fp(f, 0, y0), fp(f, 0, y1)); seg(fp(f, f.L, y0), fp(f, f.L, y1)); seg(fp(f, 0, y0), fp(f, f.L, y0));
+      }
+      if (top) quad([P(b.x0, y1, b.z0), P(b.x1, y1, b.z0), P(b.x1, y1, b.z1), P(b.x0, y1, b.z1)]);
+      else for (const f of F) seg(fp(f, 0, y1), fp(f, f.L, y1));
+      ctx.strokeStyle = rgba(LINE, 0.55 * a); ctx.stroke();
+      return F;
     }
 
+    // Ventanas de una fachada (las encendidas, en cálido)
+    function windows(b, f, nf, a, t, shop, bayW = 0.3) {
+      const bays = Math.max(2, Math.round(f.L / bayW)), bw = f.L / bays;
+      const lit = [];
+      ctx.beginPath();
+      for (let k = 0; k < nf; k++) {
+        const y0 = k * FH;
+        if (k === 0 && shop) { quad([fp(f, bw * 0.2, y0 + FH * 0.12), fp(f, f.L - bw * 0.2, y0 + FH * 0.12), fp(f, f.L - bw * 0.2, y0 + FH * 0.78), fp(f, bw * 0.2, y0 + FH * 0.78)]); continue; }
+        for (let i = 0; i < bays; i++) {
+          const u0 = i * bw + bw * 0.27, u1 = (i + 1) * bw - bw * 0.27, ya = y0 + FH * 0.25, yb = y0 + FH * 0.8;
+          const pts = [fp(f, u0, ya), fp(f, u1, ya), fp(f, u1, yb), fp(f, u0, yb)];
+          const r = hsh(b.id, k * 37 + i, f.k + 1);
+          if (r < 0.13 + 0.05 * Math.sin(t * 0.25 + r * 40)) lit.push(pts); else quad(pts);
+        }
+      }
+      ctx.strokeStyle = rgba(LINE, 0.26 * a); ctx.stroke();
+      ctx.fillStyle = rgba(WARM, 0.75 * a);
+      for (const pts of lit) { ctx.beginPath(); quad(pts); ctx.fill(); }
+    }
+
+    function drawApt(b, t, e, a) {
+      const nf = Math.max(1, Math.ceil(b.floors * e)), h = nf * FH;
+      const F = shell(b, 0, h, a);
+      for (const f of F) {
+        windows(b, f, nf, a, t, true);
+        ctx.beginPath();
+        for (let k = 1; k < nf; k++) seg(fp(f, 0, k * FH), fp(f, f.L, k * FH));
+        ctx.strokeStyle = rgba(LINE, 0.14 * a); ctx.stroke();
+        if (b.balc && f.k % 2 === 0) {           // balcones corridos en fachadas largas
+          const u0 = f.L * 0.08, u1 = f.L * 0.92, o = 0.09;
+          ctx.beginPath();
+          for (let k = 1; k < nf; k++) {
+            const y = k * FH;
+            seg(fp(f, u0, y, o), fp(f, u1, y, o)); seg(fp(f, u0, y, 0), fp(f, u0, y, o)); seg(fp(f, u1, y, 0), fp(f, u1, y, o));
+            seg(fp(f, u0, y + 0.1, o), fp(f, u1, y + 0.1, o)); seg(fp(f, u0, y, o), fp(f, u0, y + 0.1, o)); seg(fp(f, u1, y, o), fp(f, u1, y + 0.1, o));
+          }
+          ctx.strokeStyle = rgba(LINE, 0.4 * a); ctx.stroke();
+        }
+      }
+      if (e >= 1) {                               // pretil y casetón de cubierta
+        const i = 0.05;
+        ctx.beginPath(); quad([P(b.x0 + i, h, b.z0 + i), P(b.x1 - i, h, b.z0 + i), P(b.x1 - i, h, b.z1 - i), P(b.x0 + i, h, b.z1 - i)]);
+        ctx.strokeStyle = rgba(LINE, 0.25 * a); ctx.stroke();
+        const s = 0.16;
+        shell({ x0: b.cx - s, x1: b.cx + s, z0: b.cz - s * 0.7, z1: b.cz + s * 0.7 }, h, h + 0.14, a * 0.8);
+      }
+      return h;
+    }
+
+    function drawHouse(b, t, e, a) {
+      if (e <= 0) return;
+      const nf = Math.max(1, Math.ceil(b.floors * e)), h = nf * FH;
+      const F = shell(b, 0, h, a, false);
+      for (const f of F) {
+        windows(b, f, nf, a, t, false, 0.28);
+        if (f.k === 0) {                           // puerta
+          const m = f.L / 2;
+          ctx.beginPath(); quad([fp(f, m - 0.06, 0), fp(f, m + 0.06, 0), fp(f, m + 0.06, 0.2), fp(f, m - 0.06, 0.2)]);
+          ctx.strokeStyle = rgba(LINE, 0.4 * a); ctx.stroke();
+        }
+      }
+      if (e < 1) return;
+      const rh = 0.3 * ease((e - 0.9) * 10 + 1);
+      const { x0, x1, z0, z1 } = b, xc = b.cx, zc = b.cz, hr = h + rh;
+      let planes, gables;
+      if (b.ridgeX) {
+        planes = [
+          { pts: [[x0, h, z0], [x1, h, z0], [x1, hr, zc], [x0, hr, zc]], n: [0, -1] },
+          { pts: [[x1, h, z1], [x0, h, z1], [x0, hr, zc], [x1, hr, zc]], n: [0, 1] },
+        ];
+        gables = [{ pts: [[x0, h, z1], [x0, h, z0], [x0, hr, zc]], n: [-1, 0], x: x0, z: zc }, { pts: [[x1, h, z0], [x1, h, z1], [x1, hr, zc]], n: [1, 0], x: x1, z: zc }];
+      } else {
+        planes = [
+          { pts: [[x0, h, z1], [x0, h, z0], [xc, hr, z0], [xc, hr, z1]], n: [-1, 0] },
+          { pts: [[x1, h, z0], [x1, h, z1], [xc, hr, z1], [xc, hr, z0]], n: [1, 0] },
+        ];
+        gables = [{ pts: [[x0, h, z0], [x1, h, z0], [xc, hr, z0]], n: [0, -1], x: xc, z: z0 }, { pts: [[x1, h, z1], [x0, h, z1], [xc, hr, z1]], n: [0, 1], x: xc, z: z1 }];
+      }
+      const toP = (pts) => pts.map((p) => P(p[0], p[1], p[2]));
+      for (const g of gables) if ((cam.wx - g.x) * g.n[0] + (cam.wz - g.z) * g.n[1] > 0) {
+        const pp = toP(g.pts); fillPoly(pp, BGF); ctx.beginPath(); quad(pp); ctx.strokeStyle = rgba(LINE, 0.5 * a); ctx.stroke();
+      }
+      for (const pl of planes) {
+        const m = pl.pts.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4, s[2] + p[2] / 4], [0, 0, 0]);
+        const nx = pl.n[0] * rh, nz = pl.n[1] * rh, ny = 0.4;   // normal aproximada hacia arriba y fuera
+        if ((cam.wx - m[0]) * nx + (cam.wy - m[1]) * ny + (cam.wz - m[2]) * nz <= 0) continue;
+        const pp = toP(pl.pts); fillPoly(pp, ROOF2);
+        ctx.beginPath(); quad(pp);
+        for (const s of [0.33, 0.66]) {                    // hiladas de teja
+          const A = pl.pts[0], B = pl.pts[1], C = pl.pts[2], D = pl.pts[3];
+          const l = (p, q) => [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s, p[2] + (q[2] - p[2]) * s];
+          seg(P(...l(A, D)), P(...l(B, C)));
+        }
+        ctx.strokeStyle = rgba(LINE, 0.45 * a); ctx.stroke();
+      }
+    }
+
+    // Obra: estructura de pilares y forjados, planta en curso y andamio
+    function drawSite(b, t, e, a) {
+      const built = 5, nb = Math.min(built, Math.floor(built * e + 1e-6));
+      const { x0, x1, z0, z1 } = b;
+      // vallado de obra
+      ctx.save(); ctx.setLineDash([3, 4]); ctx.beginPath();
+      quad([P(x0 - 0.18, 0, z0 - 0.18), P(x1 + 0.18, 0, z0 - 0.18), P(x1 + 0.18, 0, z1 + 0.18), P(x0 - 0.18, 0, z1 + 0.18)]);
+      ctx.strokeStyle = rgba(ACC, 0.35 * a); ctx.stroke(); ctx.restore();
+      const NX = 4, NZ = 4, cols = [];
+      for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) cols.push([x0 + (x1 - x0) * i / (NX - 1), z0 + (z1 - z0) * j / (NZ - 1)]);
+      const slab = (y) => [P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)];
+      ctx.beginPath(); quad(slab(0)); ctx.strokeStyle = rgba(ACC, 0.45 * a); ctx.stroke();
+      for (let k = 1; k <= nb; k++) {
+        const y = k * FH, pts = slab(y);
+        ctx.beginPath(); quad(pts); ctx.fillStyle = rgba(ACC, 0.06 * a); ctx.fill();
+        ctx.beginPath(); quad(pts);
+        for (let i = 1; i < NX - 1; i++) { const x = x0 + (x1 - x0) * i / (NX - 1); seg(P(x, y, z0), P(x, y, z1)); }
+        for (let j = 1; j < NZ - 1; j++) { const z = z0 + (z1 - z0) * j / (NZ - 1); seg(P(x0, y, z), P(x1, y, z)); }
+        ctx.strokeStyle = rgba(ACC, 0.55 * a); ctx.stroke();
+      }
+      ctx.beginPath();
+      for (const [x, z] of cols) seg(P(x, 0, z), P(x, nb * FH, z));
+      ctx.strokeStyle = rgba(ACC, 0.7 * a); ctx.stroke();
+      let topY = nb * FH;
+      if (e >= 1) {                                         // planta en ejecución (en bucle)
+        const p = (t % 8) / 8, hh = Math.min(1, p / 0.55) * FH;
+        ctx.beginPath();
+        for (const [x, z] of cols) seg(P(x, topY, z), P(x, topY + hh, z));
+        ctx.strokeStyle = rgba(ACC, 0.85 * a); ctx.stroke();
+        if (p > 0.55) {
+          ctx.save(); ctx.setLineDash([4, 3]); ctx.beginPath(); quad(slab(topY + FH));
+          ctx.strokeStyle = rgba(ACC, a * (p - 0.55) / 0.45); ctx.stroke(); ctx.restore();
+        }
+      }
+      // andamio en las fachadas visibles
+      const sh = (nb + 1) * FH;
+      ctx.beginPath();
+      for (const f of sides(b).filter(faceVis)) {
+        const o = 0.12, n = Math.max(2, Math.round(f.L / 0.32)), bw = f.L / n;
+        for (let i = 0; i <= n; i++) seg(fp(f, i * bw, 0, o), fp(f, i * bw, sh * Math.min(1, e), o));
+        for (let y = FH / 2; y <= sh * Math.min(1, e) + 1e-6; y += FH / 2) seg(fp(f, 0, y, o), fp(f, f.L, y, o));
+        for (let i = 0; i < n; i++) for (let y = 0; y + FH <= sh * Math.min(1, e) + 1e-6; y += FH) {
+          if ((i + Math.round(y / FH)) % 2) seg(fp(f, i * bw, y, o), fp(f, (i + 1) * bw, y + FH, o));
+        }
+      }
+      ctx.strokeStyle = rgba(LINE, 0.22 * a); ctx.stroke();
+      b.topY = topY;
+    }
+
+    // Grúa torre
+    function drawCrane(cr, t, e, a) {
+      if (e <= 0) return;
+      const { x, z } = cr, s = 0.07, Hc = 3.7, top = Hc * e;
+      ctx.beginPath();
+      for (const [dx, dz] of [[-s, -s], [s, -s], [s, s], [-s, s]]) seg(P(x + dx, 0, z + dz), P(x + dx, top, z + dz));
+      for (let y = 0; y + 0.18 <= top; y += 0.18) {
+        seg(P(x - s, y, z - s), P(x + s, y + 0.18, z - s));
+        seg(P(x + s, y, z - s), P(x + s, y + 0.18, z + s));
+        seg(P(x + s, y, z + s), P(x - s, y + 0.18, z + s));
+        seg(P(x - s, y, z + s), P(x - s, y + 0.18, z - s));
+      }
+      ctx.strokeStyle = rgba(ACC, 0.8 * a); ctx.stroke();
+      if (e < 1) return;
+      const th = 2.35 + Math.sin(t * 0.12) * 0.75, dx = Math.cos(th), dz = Math.sin(th), px = -dz * 0.05, pz = dx * 0.05;
+      const L = 3.0, Lc = 1.0;
+      const J = (u, y, side = 0) => P(x + dx * u + px * side, y, z + dz * u + pz * side);
+      const topChord = (u) => top + 0.16 * (1 - u / L);
+      ctx.beginPath();
+      seg(J(-Lc, top, 1), J(L, top, 1)); seg(J(-Lc, top, -1), J(L, top, -1));      // cordones inferiores
+      seg(J(0, top + 0.16, 0), J(L, top, 0));                                       // cordón superior
+      for (let u = 0; u + 0.2 <= L; u += 0.2) seg(J(u, top, (u / 0.2) % 2 ? 1 : -1), J(u + 0.1, topChord(u + 0.1), 0));
+      for (let u = 0.1; u + 0.1 <= L; u += 0.2) seg(J(u, topChord(u), 0), J(u + 0.1, top, ((u - 0.1) / 0.2) % 2 ? -1 : 1));
+      const peak = P(x, top + 0.7, z);
+      seg(peak, J(0, top, 1)); seg(peak, J(0, top, -1)); seg(peak, J(L * 0.65, topChord(L * 0.65), 0)); seg(peak, J(-Lc, top, 0));
+      // contrapeso
+      quad([J(-Lc + 0.05, top, 1.6), J(-Lc + 0.3, top, 1.6), J(-Lc + 0.3, top - 0.28, 1.6), J(-Lc + 0.05, top - 0.28, 1.6)]);
+      // cabina
+      quad([J(0.08, top, 2), J(0.22, top, 2), J(0.22, top - 0.14, 2), J(0.08, top - 0.14, 2)]);
+      ctx.strokeStyle = rgba(ACC, 0.85 * a); ctx.stroke();
+      // carro, cable y carga
+      const ph = t * 0.32;
+      const u = 0.7 + (0.5 + 0.5 * Math.sin(ph)) * (L - 1.0);
+      const low = (cr.site.topY || 1) + 0.45, hy = top - 0.35 - (0.5 + 0.5 * Math.sin(ph * 2 + 1.2)) * Math.max(0, top - 0.35 - low);
+      const hx = x + dx * u, hz = z + dz * u;
+      ctx.beginPath();
+      quad([J(u - 0.06, top, 1), J(u + 0.06, top, 1), J(u + 0.06, top, -1), J(u - 0.06, top, -1)]);
+      seg(P(hx - 0.02, top, hz), P(hx - 0.02, hy, hz)); seg(P(hx + 0.02, top, hz), P(hx + 0.02, hy, hz));
+      seg(P(hx, hy, hz), P(hx - 0.12, hy - 0.12, hz - 0.12)); seg(P(hx, hy, hz), P(hx + 0.12, hy - 0.12, hz + 0.12));
+      ctx.strokeStyle = rgba(ACC, 0.7 * a); ctx.stroke();
+      const lb = { x0: hx - 0.13, x1: hx + 0.13, z0: hz - 0.13, z1: hz + 0.13 };
+      const ld = [P(lb.x0, hy - 0.12, lb.z0), P(lb.x1, hy - 0.12, lb.z0), P(lb.x1, hy - 0.12, lb.z1), P(lb.x0, hy - 0.12, lb.z1)];
+      const lu = [P(lb.x0, hy - 0.22, lb.z0), P(lb.x1, hy - 0.22, lb.z0), P(lb.x1, hy - 0.22, lb.z1), P(lb.x0, hy - 0.22, lb.z1)];
+      ctx.beginPath(); quad(ld); quad(lu); for (let i = 0; i < 4; i++) seg(ld[i], lu[i]);
+      ctx.fillStyle = rgba(ACC, 0.12 * a); ctx.fill(); ctx.strokeStyle = rgba(ACC, 0.9 * a); ctx.stroke();
+      // baliza en la punta
+      if (Math.sin(t * 3) > 0.2) {
+        const tip = J(L, top, 0);
+        ctx.fillStyle = "rgba(255,80,96,.95)"; ctx.beginPath(); ctx.arc(tip[0], tip[1], 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,80,96,.2)"; ctx.beginPath(); ctx.arc(tip[0], tip[1], 7, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function drawTree(tr, e, a) {
+      if (e <= 0) return;
+      const g = ease(e), base = P(tr.x, 0, tr.z), top = P(tr.x, 0.22 * g, tr.z), c0 = P(tr.x, 0.32 * g, tr.z);
+      const r = Math.abs(P(tr.x + 0.12, 0.32, tr.z)[0] - P(tr.x - 0.12, 0.32, tr.z)[0]) / 2 + 1.5;
+      ctx.beginPath(); seg(base, top); ctx.strokeStyle = rgba(LINE, 0.3 * a); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(c0[0], c0[1], r * g, r * 0.85 * g, 0, 0, Math.PI * 2);
+      ctx.fillStyle = BGF; ctx.fill(); ctx.strokeStyle = rgba(LINE, 0.32 * a); ctx.stroke();
+    }
+
+    function ground() {
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const [x0, z0, x1, z1] of blocks) quad([P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)]);
+      ctx.strokeStyle = rgba(LINE, 0.09); ctx.stroke();
+      ctx.save(); ctx.setLineDash([5, 7]); ctx.beginPath();
+      for (const s of ST) { seg(P(-6.6, 0, s), P(6.6, 0, s)); seg(P(s, 0, -6.6), P(s, 0, 6.6)); }
+      ctx.strokeStyle = rgba(LINE, 0.1); ctx.stroke(); ctx.restore();
+    }
+
+    const t0 = performance.now();
     function frame(now) {
       requestAnimationFrame(frame);
       if (!visible) return;
       const t = (now - t0) / 1000;
       mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
       ctx.clearRect(0, 0, W, H);
-
       const wide = W > 860;
-      const cam = {
-        yaw: (reduced ? 0.6 : t * 0.06) + mx * 0.6,
-        pitch: 0.52 + my * 0.15,
-        dist: 13,
-        fov: Math.min(W, H * 1.4) * (wide ? 1.05 : 1.3),
-        cx: W * (wide ? 0.66 : 0.5),
-        cy: H * (wide ? 0.62 : 0.3),
+      const yaw = (reduced ? 0.75 : 0.75 + Math.sin(t * 0.05) * 0.35) + mx * 0.5, pitch = 0.5 + my * 0.12, dist = 17;
+      cam = {
+        cs: Math.cos(yaw), sn: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch), dist,
+        fov: Math.min(W, H * 1.5) * (wide ? 1.12 : 1.45),
+        cx: W * (wide ? 0.68 : 0.5), cy: H * (wide ? 0.65 : 0.33),
       };
-
-      // Floor grid
-      ctx.lineWidth = 1;
-      const G = N + 6;
-      for (let k = -G / 2; k <= G / 2; k++) {
-        const a = project(k, 0, -G / 2, cam), b = project(k, 0, G / 2, cam);
-        const a2 = project(-G / 2, 0, k, cam), b2 = project(G / 2, 0, k, cam);
-        const alpha = 0.07 * (1 - Math.abs(k) / (G / 2 + 1));
-        ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-        ctx.moveTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke();
-      }
-
-      // Radar ring
-      const ringR = ((t * 1.6) % 9);
-      ctx.strokeStyle = `rgba(92,200,255,${0.35 * (1 - ringR / 9)})`;
-      ctx.beginPath();
-      for (let a = 0; a <= 64; a++) {
-        const ang = (a / 64) * Math.PI * 2;
-        const p = project(Math.cos(ang) * ringR, 0, Math.sin(ang) * ringR, cam);
-        a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
-      }
-      ctx.stroke();
-
-      // Buildings
-      for (const b of blds) {
-        const grow = reduced ? 1 : Math.min(1, Math.max(0, (t - 0.9 - b.delay) / 1.4));
-        const e = 1 - Math.pow(1 - grow, 4);
+      cam.wx = -dist * cam.cp * cam.sn; cam.wy = dist * cam.sp; cam.wz = -dist * cam.cp * cam.cs;
+      ground();
+      const order = items.map((b) => ({ b, d: Math.hypot(cam.wx - b.cx, cam.wz - b.cz) })).sort((p, q) => q.d - p.d);
+      const pins = [];
+      for (const { b, d } of order) {
+        const e = reduced ? 1 : ease((t - 0.7 - b.delay) / 1.8);
+        const a = 1 - Math.max(0, Math.min(0.7, (d - 10) / 14));
+        if (b.type === "tree") { drawTree(b, reduced ? 1 : (t - 0.7 - b.delay) / 1.2, a); continue; }
         if (e <= 0) continue;
-        const h = b.h * e;
-        const cs = [
-          [b.x, b.z], [b.x + b.w, b.z], [b.x + b.w, b.z + b.d], [b.x, b.z + b.d],
-        ];
-        const bot = cs.map(([x, z]) => project(x, 0, z, cam));
-        const top = cs.map(([x, z]) => project(x, h, z, cam));
-        const depth = (bot[0][2] - 6) / 14;
-        const scanY = (t * 0.9) % 5;
-        const lit = b.hot || (scanY < h && scanY > h - 0.25);
-        const base = lit ? "92,200,255" : "226,238,246";
-        const alpha = Math.max(0.12, (lit ? 0.95 : 0.55) - depth * 0.45);
-
-        // translucent roof
-        ctx.fillStyle = `rgba(${base},${lit ? 0.12 : 0.03})`;
-        ctx.beginPath(); top.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fill();
-
-        ctx.strokeStyle = `rgba(${base},${alpha})`;
-        ctx.beginPath();
-        for (let i = 0; i < 4; i++) {
-          const j = (i + 1) % 4;
-          ctx.moveTo(top[i][0], top[i][1]); ctx.lineTo(top[j][0], top[j][1]);
-          ctx.moveTo(bot[i][0], bot[i][1]); ctx.lineTo(bot[j][0], bot[j][1]);
-          ctx.moveTo(bot[i][0], bot[i][1]); ctx.lineTo(top[i][0], top[i][1]);
-        }
-        ctx.stroke();
-
-        // floor lines
-        ctx.strokeStyle = `rgba(${base},${alpha * 0.25})`;
-        ctx.beginPath();
-        for (let y = 0.35; y < h; y += 0.35) {
-          const fl = cs.map(([x, z]) => project(x, y, z, cam));
-          fl.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
-          ctx.closePath();
-        }
-        ctx.stroke();
-
-        if (b.hot && e >= 1) {
-          const p = project(b.x + b.w / 2, h + 0.4 + Math.sin(t * 2 + b.x) * 0.1, b.z + b.d / 2, cam);
-          ctx.fillStyle = ACCENT;
-          ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "rgba(92,200,255,.4)";
-          ctx.beginPath(); ctx.arc(p[0], p[1], 7 + Math.sin(t * 3) * 2, 0, Math.PI * 2); ctx.stroke();
-        }
+        if (b.type === "apt") { const h = drawApt(b, t, e, a); if (b.hot && e >= 1) pins.push([b, h]); }
+        else if (b.type === "house") drawHouse(b, t, e, a);
+        else if (b.type === "site") drawSite(b, t, e, a);
+        else if (b.type === "crane") drawCrane(b, t, e, a);
       }
-
-      // Particles
-      for (const p of particles) {
-        if (!reduced) { p.y += p.v; if (p.y > 6) p.y = 0; }
-        const q = project(p.x, p.y, p.z, cam);
-        ctx.fillStyle = `rgba(169,228,255,${0.6 * (1 - p.y / 6)})`;
-        ctx.fillRect(q[0], q[1], 1.6, 1.6);
+      ctx.font = "10px JetBrains Mono, monospace";
+      for (const [b, h] of pins) {
+        const p0 = P(b.cx, h + 0.2, b.cz), p1 = P(b.cx, h + 0.75, b.cz);
+        ctx.strokeStyle = rgba(ACC, 0.7); ctx.beginPath(); seg(p0, p1); ctx.stroke();
+        ctx.fillStyle = rgba(ACC, 1); ctx.beginPath(); ctx.arc(p1[0], p1[1], 3, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = rgba(ACC, 0.4); ctx.beginPath(); ctx.arc(p1[0], p1[1], 7 + Math.sin(t * 3) * 2, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillText("EN VENTA", p1[0] + 12, p1[1] + 3);
       }
     }
     requestAnimationFrame(frame);
