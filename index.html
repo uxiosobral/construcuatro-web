@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=8c3979e2" />
+  <link rel="stylesheet" href="assets/styles.css?v=1d43dded" />
+  <link rel="stylesheet" href="assets/motion.css?v=1d43dded" />
 </head>
 <body>
   <div class="cursor" aria-hidden="true"><span></span></div>
@@ -70,6 +71,21 @@
         <span>Construcción</span><span>✦</span><span>Promoción</span><span>✦</span><span>Venta</span><span>✦</span><span>Alquiler</span><span>✦</span><span>Postventa</span><span>✦</span><span>Pontevedra · Vigo · Sanxenxo · Oviedo · Málaga</span><span>✦</span>
       </div>
     </div>
+
+    <!-- LA PALABRA SE ABRE A LA FOTO -->
+    <section class="gate" id="gate" aria-label="Edificio Góngora">
+      <div class="gate__stage">
+        <img class="gate__photo" src="assets/img/gongora-rua.jpg" alt="Fachada del Edificio Góngora, en Pontevedra" width="1120" height="1400" />
+        <div class="gate__shade" aria-hidden="true"></div>
+        <canvas class="gate__mask" aria-hidden="true"></canvas>
+        <p class="gate__pre" aria-hidden="true">Entra en tu próximo</p>
+        <div class="gate__caption">
+          <p class="mono">En venta · Pontevedra</p>
+          <h2>Edificio Góngora</h2>
+          <a href="#promociones" class="btn btn--solid">Ver promociones <i>→</i></a>
+        </div>
+      </div>
+    </section>
 
     <!-- NOSOTROS -->
     <section class="section" id="nosotros">
@@ -304,6 +320,7 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=8c3979e2" defer></script>
+  <script src="assets/main.js?v=1d43dded" defer></script>
+  <script src="assets/motion.js?v=1d43dded" defer></script>
 </body>
 </html>
