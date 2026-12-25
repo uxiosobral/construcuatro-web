@@ -105,7 +105,7 @@
       }
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  $$("section[id]").forEach((s) => navObs.observe(s));
+  $$("section[id]:not(#gate)").forEach((s) => navObs.observe(s));
 
   /* ---------------- HUD clock ---------------- */
   const hud = $("#hudTime");
@@ -185,6 +185,9 @@
     };
     const rgba = (c3, a) => `rgba(${c3},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
     const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4);
+
+    // Curva de brazo de grúa: arranca suave y frena despacio al llegar arriba
+    const craneEase = (x) => { x = Math.max(0, Math.min(1, x)); return x < 0.25 ? 3.2 * x * x : 1 - 0.8 * Math.pow((1 - x) / 0.75, 3); };
 
     let cam;
     const P = (x, y, z) => {
@@ -453,12 +456,22 @@
       mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
       ctx.clearRect(0, 0, W, H);
       const wide = W > 860;
-      const yaw = (reduced ? 0.75 : 0.75 + Math.sin(t * 0.05) * 0.35) + mx * 0.5, pitch = 0.5 + my * 0.12, dist = 17;
+      // Cámara de grúa: empieza pegada a la obra y sube hasta ver la ciudad; al bajar la página, sobrevuela
+      const rise = reduced ? 1 : craneEase((t - 0.9) / 4.2);
+      const away = reduced ? 0 : Math.min(1, scrollY / innerHeight);
+      const yaw = (reduced ? 0.75 : 0.75 + Math.sin(t * 0.05) * 0.35) + mx * 0.5 - (1 - rise) * 0.45 + away * 0.3;
+      const pitch = 0.5 + my * 0.12 - (1 - rise) * 0.3 + away * 0.28, dist = 17;
       cam = {
         cs: Math.cos(yaw), sn: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch), dist,
         fov: wide ? Math.min(W, H * 1.5) * 1.12 : Math.min(W * 1.15, H * 1.25),
         cx: W * (wide ? 0.68 : 0.5), cy: H * (wide ? 0.65 : 0.6),
       };
+      cam.fov *= (1 + (1 - rise) * 1.1) * (1 + away * 0.3);
+      if (rise < 1) {
+        const q = P(1.3, 1.5, -1.5);
+        cam.cx += (W * (wide ? 0.68 : 0.5) - q[0]) * (1 - rise);
+        cam.cy += (H * (wide ? 0.5 : 0.52) - q[1]) * (1 - rise);
+      }
       cam.wx = -dist * cam.cp * cam.sn; cam.wy = dist * cam.sp; cam.wz = -dist * cam.cp * cam.cs;
       ground();
       const order = items.map((b) => ({ b, d: Math.hypot(cam.wx - b.cx, cam.wz - b.cz) })).sort((p, q) => q.d - p.d);
@@ -526,25 +539,32 @@
   }));
 
   /* ---------------- Reveal / counters / gauges ---------------- */
-  function countUp(el) {
-    const to = +el.dataset.to, suffix = el.dataset.suffix || "", prefix = el.dataset.prefix || "";
-    const fmt = (v) => (el.dataset.plain ? String(v) : v.toLocaleString("es-ES"));
-    const from = el.dataset.plain ? to - 35 : 0;
-    const dur = reduced ? 0 : 1800, start = performance.now();
-    const step = (now) => {
-      const p = dur ? Math.min(1, (now - start) / dur) : 1;
-      const v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-      el.textContent = prefix + fmt(v) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  // Cifras en rodillo: cada dígito gira hasta su valor
+  function rollNumber(el) {
+    const text = (el.dataset.prefix || "") + el.dataset.to;
+    if (reduced) { el.textContent = text; return; }
+    el.innerHTML = `<span class="sr">${text}</span><span class="roll" aria-hidden="true"></span>`;
+    const roll = $(".roll", el), cols = [];
+    [...text].forEach((ch, i) => {
+      const col = document.createElement("span");
+      col.className = "roll__col";
+      if (/\d/.test(ch)) {
+        const n = 10 + +ch;
+        col.innerHTML = Array.from({ length: n + 2 }, (_, k) => `<i>${k % 10}</i>`).join("");
+        col.style.transitionDelay = i * 0.12 + "s";
+        cols.push([col, n]);
+      } else col.innerHTML = `<i>${ch}</i>`;
+      roll.append(col);
+    });
+    roll.getBoundingClientRect();
+    cols.forEach(([col, n]) => (col.style.transform = `translateY(${-n}em)`));
   }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
       const el = en.target;
       el.classList.add("is-in");
-      $$(".count", el).forEach(countUp);
+      $$(".count", el).forEach(rollNumber);
       if (el.classList.contains("tech__panel")) startPanel();
       io.unobserve(el);
     });
@@ -561,7 +581,18 @@
     $$(".gauge").forEach((g, i) => {
       const fg = $(".gauge__fg", g);
       fg.style.stroke = i === 0 ? ACCENT : ACCENT2;
-      requestAnimationFrame(() => (fg.style.strokeDashoffset = 314.16 * (1 - +g.dataset.value / +g.dataset.max)));
+      const end = 314.16 * (1 - +g.dataset.value / +g.dataset.max);
+      fg.style.transition = "none"; fg.style.strokeDashoffset = end;
+      if (reduced) return;
+      // Autotest de aguja: recorre toda la escala y vuelve a su valor real
+      fg.animate([
+        { strokeDashoffset: 314.16, easing: "cubic-bezier(.2,.8,.3,1)" },
+        { strokeDashoffset: 0, offset: 0.4, easing: "cubic-bezier(.5,0,.3,1)" },
+        { strokeDashoffset: Math.min(314, end + 9), offset: 0.8, easing: "ease-in-out" },
+        { strokeDashoffset: end },
+      ], { duration: 1700, delay: i * 140, fill: "backwards" });
+      $("b", g).animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1.12)", offset: 0.6 }, { opacity: 1, transform: "none" }],
+        { duration: 450, delay: 1150 + i * 140, fill: "backwards", easing: "ease-out" });
     });
   }
 
