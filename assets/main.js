@@ -531,11 +531,24 @@
     el.addEventListener("mouseleave", () => (el.style.transform = ""));
   });
 
+  // Tamaños: una grande con dos al lado y luego filas desiguales, sin dejar huecos
+  function sizeCards(shown) {
+    const n = shown.length, sizes = n > 2 ? ["big", 2, 2] : [];
+    const rows = [[3, 3], [4, 2]];
+    for (let r = 0; sizes.length < n; r++) sizes.push(...(n - sizes.length === 1 ? [6] : rows[r % 2]));
+    shown.forEach((c, i) => {
+      c.classList.remove("s-big", "s-2", "s-3", "s-4", "s-6");
+      c.classList.add("s-" + sizes[i]);
+    });
+  }
+  sizeCards($$(".card"));
+
   // Filters
   $$(".filter").forEach((btn) => btn.addEventListener("click", () => {
     $$(".filter").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", b === btn); });
     const f = btn.dataset.filter;
     const shown = $$(".card").filter((c) => !(c.hidden = f !== "all" && c.dataset.status !== f));
+    sizeCards(shown);
     $("#filterStatus").textContent = `${shown.length} promociones`;
   }));
 
