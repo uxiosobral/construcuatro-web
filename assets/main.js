@@ -548,6 +548,7 @@
     $$(".filter").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", b === btn); });
     const f = btn.dataset.filter;
     const shown = $$(".card").filter((c) => !(c.hidden = f !== "all" && c.dataset.status !== f));
+    $$(".card").forEach((c) => c.getAnimations().forEach((a) => a.finish()));   // si aún se estaban repartiendo, a su sitio
     sizeCards(shown);
     $("#filterStatus").textContent = `${shown.length} promociones`;
   }));
