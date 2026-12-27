@@ -4,4 +4,6 @@ Propuesta de web para Construcuatro S.A. (construcción y promoción de vivienda
 
 Publicada con GitHub Pages: https://uxiosobral.github.io/construcuatro-web/
 
-El código de trabajo está en el repositorio `real-estate-dev`. Logo, fotos y contenidos tomados de construcuatro.com.
+Logo, fotos y contenidos tomados de construcuatro.com.
+
+Las páginas interiores (`obras/`, `inmuebles/`, `parking-campolongo/` y las legales) se crean con `node herramientas/generar.mjs` a partir de `contenido/`. Para cambiar una ficha o marcar un inmueble como vendido, edita `contenido/edificios.json` y vuelve a ejecutarlo; no edites esas páginas a mano.

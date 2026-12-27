@@ -499,9 +499,10 @@
   })();
 
   /* ---------------- Promociones ---------------- */
+  const ESTADO = { venta: "En venta", completo: "Sin viviendas libres", obra: "Obra realizada" };
   const PROJECTS = [
     { n: "Edificio Góngora", c: "Pontevedra", s: "venta", img: "gongora.jpg", d: "Avenida Eduardo Pondal nº 55, Pontevedra.", u: "obras/edificio-gongora/" },
-    { n: "Edificio Berceo", c: "Pontevedra", s: "venta", img: "berceo.jpg", d: "Avenida Eduardo Pondal, esquina Rúa 12 de Novembro.", u: "obras/edificio-berceo/" },
+    { n: "Edificio Berceo", c: "Pontevedra", s: "completo", img: "berceo.jpg", d: "Avenida Eduardo Pondal, esquina Rúa 12 de Novembro.", u: "obras/edificio-berceo/" },
     { n: "Urbanización Casares Golf", c: "Casares · Málaga", s: "venta", img: "casares.jpg", d: "Viviendas en Casares, en la Costa del Sol.", u: "obras/casares/" },
     { n: "Urbanización Villa Matilde", c: "Manilva · Málaga", s: "venta", img: "villa-matilde.jpg", d: "Cuatro bloques de viviendas y locales, con amplias zonas verdes y vistas a la Costa del Sol.", u: "obras/urbanizacion-villa-matilde/" },
     { n: "Edificio Cantares", c: "Pontevedra", s: "obra", img: "cantares.jpg", d: "Calle Ramón Peña nº 9, Pontevedra.", u: "obras/edificio-cantares/" },
@@ -512,10 +513,10 @@
   ];
   $("#cards").innerHTML = PROJECTS.map((p) => `
     <article class="card" data-status="${p.s}">
-      <a class="card__link" href="https://construcuatro.com/${p.u}" target="_blank" rel="noopener">
-        <div class="card__visual"><img src="assets/img/${p.img}" alt="${p.n}" loading="lazy" width="900" height="604" /><span class="card__go" aria-hidden="true">↗</span></div>
+      <a class="card__link" href="${p.u}">
+        <div class="card__visual"><img src="assets/img/${p.img}" alt="${p.n}" loading="lazy" width="900" height="604" /><span class="card__go" aria-hidden="true">→</span></div>
         <div class="card__body">
-          <div class="card__meta mono"><span class="tag tag--${p.s}">${p.s === "venta" ? "En venta" : "Obra realizada"}</span><span>${p.c}</span></div>
+          <div class="card__meta mono"><span class="tag tag--${p.s}">${ESTADO[p.s]}</span><span>${p.c}</span></div>
           <h3>${p.n}</h3>
           <p>${p.d}</p>
         </div>
@@ -615,7 +616,7 @@
   (function configurator() {
     const form = $("#configForm");
     const area = $("#area"), areaOut = $("#areaOut");
-    const ZONES = { pontevedra: "Góngora · Berceo", malaga: "Casares · Villa Matilde", otra: "Consúltanos" };
+    const ZONES = { pontevedra: "Edificio Góngora", malaga: "Casares · Villa Matilde", otra: "Consúltanos" };
     let rooms = [], anim = 0, animStart = 0, state;
 
     function read() {
@@ -745,6 +746,13 @@
   /* ---------------- Contacto ---------------- */
   const cf = $("#contactForm");
   const status = $("#formStatus");
+  // Desde una ficha se llega con ?interes=…: la promoción queda ya elegida
+  const wanted = new URLSearchParams(location.search).get("interes");
+  if (wanted) {
+    const sel = $("#f-interest");
+    if (![...sel.options].some((o) => o.value === wanted)) sel.add(new Option(wanted.slice(0, 80)), sel.options[1]);
+    sel.value = wanted.slice(0, 80);
+  }
   const ERRORS = {
     name: "Escribe tu nombre.",
     email: "Escribe un email válido, por ejemplo nombre@correo.com.",
