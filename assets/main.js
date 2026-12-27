@@ -6,8 +6,8 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  const ACCENT = "#5cc8ff";
-  const ACCENT2 = "#a9e4ff";
+  // Los colores de los dibujos salen de las variables de styles.css
+  const token = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
 
   // Seeded PRNG
   const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -119,8 +119,13 @@
     let ctx, W, H;
     const rand = rng(1991);
     const FH = 0.3;                       // altura de planta
-    const LINE = "226,238,246", ACC = "92,200,255", WARM = "255,205,140";
-    const BGF = "rgba(4,22,36,0.94)", ROOF = "rgba(8,33,52,0.96)", ROOF2 = "rgba(11,42,64,0.97)";
+    let LINE, ACC, WARM, BGF, ROOF, ROOF2, INK;
+    const colors = () => {
+      [LINE, ACC, WARM, BGF, ROOF, ROOF2] = ["line", "accent", "warm", "wall", "roof", "roof2"].map((n) => token(c, "--city-" + n));
+      INK = +token(c, "--city-ink") || 1;
+    };
+    colors();
+    addEventListener("tema", () => { colors(); if (reduced) requestAnimationFrame(frame); });
     const items = [], blocks = [];
     const BC = [-4.5, -1.5, 1.5, 4.5], BS = 2.4;
     let id = 1;
@@ -183,7 +188,7 @@
       h = Math.imul(h ^ (h >>> 13), 1274126177);
       return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
     };
-    const rgba = (c3, a) => `rgba(${c3},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+    const rgba = (c3, a) => `rgba(${c3},${Math.max(0, Math.min(1, c3 === LINE ? a * INK : a)).toFixed(3)})`;
     const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4);
 
     // Curva de brazo de grúa: arranca suave y frena despacio al llegar arriba
@@ -596,7 +601,7 @@
     if (panelStarted) return; panelStarted = true;
     $$(".gauge").forEach((g, i) => {
       const fg = $(".gauge__fg", g);
-      fg.style.stroke = i === 0 ? ACCENT : ACCENT2;
+      fg.style.stroke = i === 0 ? "var(--accent)" : "var(--accent-2)";
       const end = 314.16 * (1 - +g.dataset.value / +g.dataset.max);
       fg.style.transition = "none"; fg.style.strokeDashoffset = end;
       if (reduced) return;
@@ -663,7 +668,7 @@
       const { ctx, w, h } = fitCanvas(plan);
       const p = reduced ? 1 : Math.min(1, (now - animStart) / 900);
       const e = 1 - Math.pow(1 - p, 3);
-      const col = ACCENT;
+      const [col, fg, muted] = ["--accent", "--fg", "--muted"].map((n) => token(plan, n));
       ctx.clearRect(0, 0, w, h);
       const terr = state.extras.includes("terraza");
       const ratio = 1.45;
@@ -677,29 +682,29 @@
       ctx.lineWidth = 1;
       out.forEach((r, i) => {
         const d = Math.max(0, Math.min(1, e * 1.6 - i * 0.08));
-        ctx.fillStyle = r.name === "Salón-cocina" ? hexA(col, 0.10 * d) : `rgba(255,255,255,${0.025 * d})`;
+        ctx.fillStyle = r.name === "Salón-cocina" ? hexA(col, 0.10 * d) : hexA(fg, 0.025 * d);
         ctx.fillRect(r.x, r.y, r.w, r.h);
         ctx.strokeStyle = hexA(col, 0.75 * d);
         dashRect(ctx, r.x, r.y, r.w, r.h, d);
         if (d > 0.6 && r.w > 52 && r.h > 42) {
           ctx.globalAlpha = (d - 0.6) / 0.4;
-          ctx.fillStyle = "#eef4f8"; ctx.font = "500 13px Space Grotesk, sans-serif";
+          ctx.fillStyle = fg; ctx.font = "500 13px Space Grotesk, sans-serif";
           const nm = r.w < 110 ? r.name.replace("Dormitorio principal", "Dorm. ppal").replace("Dormitorio", "Dorm.").replace("Salón-cocina", "Salón") : r.name;
           ctx.fillText(nm, r.x + 10, r.y + 20);
-          ctx.fillStyle = "#7f97a8"; ctx.font = "12px JetBrains Mono, monospace";
+          ctx.fillStyle = muted; ctx.font = "12px JetBrains Mono, monospace";
           ctx.fillText(r.m2 + " M²", r.x + 10, r.y + 36);
           ctx.globalAlpha = 1;
         }
       });
       // outer wall
-      ctx.lineWidth = 3; ctx.strokeStyle = hexA("#eef4f8", 0.9 * e);
+      ctx.lineWidth = 3; ctx.strokeStyle = hexA(fg, 0.9 * e);
       ctx.strokeRect(ox, oy, pw, ph);
       // terrace
       if (terr) {
         const ty = oy + ph + 8, th = h * 0.11;
         ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.strokeStyle = hexA(col, 0.6 * e);
         ctx.strokeRect(ox, ty, pw * 0.6, th); ctx.setLineDash([]);
-        ctx.fillStyle = hexA("#7f97a8", e); ctx.font = "12px JetBrains Mono, monospace";
+        ctx.fillStyle = hexA(muted, e); ctx.font = "12px JetBrains Mono, monospace";
         ctx.fillText("TERRAZA", ox + 10, ty + th / 2 + 4);
       }
       // extras
@@ -714,15 +719,15 @@
         ex -= 8;
       });
       // dimensions
-      ctx.fillStyle = "#7f97a8"; ctx.font = "12px JetBrains Mono, monospace";
+      ctx.fillStyle = muted; ctx.font = "12px JetBrains Mono, monospace";
       const side = Math.sqrt(state.area * ratio);
       ctx.fillText(side.toFixed(1) + " M", ox + pw / 2 - 16, oy - 10);
       ctx.save(); ctx.translate(ox - 10, oy + ph / 2 + 16); ctx.rotate(-Math.PI / 2);
       ctx.fillText((state.area / side).toFixed(1) + " M", 0, 0); ctx.restore();
       // compass
-      ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.beginPath(); ctx.arc(w - 30, 30, 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = hexA(fg, 0.3); ctx.beginPath(); ctx.arc(w - 30, 30, 12, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(w - 30, 20); ctx.lineTo(w - 26, 32); ctx.lineTo(w - 34, 32); ctx.fill();
-      ctx.fillStyle = "#7f97a8"; ctx.fillText("N", w - 33, 56);
+      ctx.fillStyle = muted; ctx.fillText("N", w - 33, 56);
 
       if (p < 1) anim = requestAnimationFrame(draw); else anim = 0;
     }
@@ -739,6 +744,7 @@
     }
 
     form.addEventListener("input", update);
+    addEventListener("tema", update);
     addEventListener("resize", () => { animStart = performance.now() - 2000; if (!anim) anim = requestAnimationFrame(draw); });
     update();
   })();

@@ -73,7 +73,8 @@
   (function gate() {
     const root = $("#gate"), stage = $(".gate__stage", root), cv = $(".gate__mask", root);
     const photo = $(".gate__photo", root), pre = $(".gate__pre", root), ctx = cv.getContext("2d");
-    const WORD = "HOGAR", BG = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    const WORD = "HOGAR", bg = () => getComputedStyle(root).getPropertyValue("--bg").trim();
+    let BG = bg();
     let W, H, dpr, fs, font, base, stem, zoom, cur = null, visible = false, raf = 0, last = 0;
 
     function measure() {
@@ -134,6 +135,7 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) cur = null; kick(); }).observe(root);
     addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", reset);
+    addEventListener("tema", () => { BG = bg(); reset(); });
     reset();
     if (document.fonts) document.fonts.load('700 100px "Space Grotesk"', WORD).then(reset, () => {});
   })();
