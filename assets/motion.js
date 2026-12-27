@@ -73,7 +73,7 @@
   (function gate() {
     const root = $("#gate"), stage = $(".gate__stage", root), cv = $(".gate__mask", root);
     const photo = $(".gate__photo", root), pre = $(".gate__pre", root), ctx = cv.getContext("2d");
-    const WORD = "HOGAR", BG = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    const WORD = "HOGAR", BG = getComputedStyle(root).getPropertyValue("--bg").trim();
     let W, H, dpr, fs, font, base, stem, zoom, cur = null, visible = false, raf = 0, last = 0;
 
     function measure() {

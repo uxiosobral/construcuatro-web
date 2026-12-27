@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const V = "20261228";   // cambiar al tocar estilos o código, para que el navegador cargue lo nuevo
+const V = "20261229";   // cambiar al tocar estilos o código, para que el navegador cargue lo nuevo
 const SITE = "https://uxiosobral.github.io/construcuatro-web/";   // cambiar si la web pasa a otro dominio
 const read = (f) => readFileSync(join(ROOT, "contenido", f), "utf8");
 const { edificios, parking } = JSON.parse(read("edificios.json"));
@@ -23,7 +23,7 @@ function page(path, { title, desc, body, image }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)} — Construcuatro</title>
   <meta name="description" content="${esc(desc)}" />
-  <meta name="theme-color" content="#03131f" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="${esc(title)} — Construcuatro" />
   <meta property="og:description" content="${esc(desc)}" />${image ? `\n  <meta property="og:image" content="${SITE}${image}" />` : ""}
   <link rel="icon" href="${up}assets/img/favicon.png" />
@@ -33,12 +33,13 @@ function page(path, { title, desc, body, image }) {
   <link rel="stylesheet" href="${up}assets/styles.css?v=${V}" />
   <link rel="stylesheet" href="${up}assets/visual.css?v=${V}" />
   <link rel="stylesheet" href="${up}assets/ficha.css?v=${V}" />
+  <link rel="stylesheet" href="${up}assets/tono.css?v=${V}" />
 </head>
 <body>
   <a class="skip" href="#top">Saltar al contenido</a>
   <header class="nav" id="nav">
     <a href="${up}" class="nav__logo" aria-label="Construcuatro, inicio">
-      <img src="${up}assets/img/logo-blanco.png" alt="construcuatro" width="141" height="25" />
+      <img src="${up}assets/img/logo-azul.png" alt="construcuatro" width="141" height="25" />
     </a>
     <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav__links" id="navLinks" aria-label="Principal">

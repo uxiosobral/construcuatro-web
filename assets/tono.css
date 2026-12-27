@@ -1,0 +1,41 @@
+/* Construcuatro — tono mixto: páginas claras, con portada, contacto y pie en el azul de la marca */
+:root :is(.hero, .marquee, .contact, .footer) {
+  --bg: #003656;            --bg-rgb: 0, 54, 86;
+  --bg-2: #00456d;          --bg2-rgb: 0, 69, 109;
+  --fg: #ffffff;            --on-fg: #003656;
+  --text: #d3e3ee;
+  --muted: #a9c3d4;
+  --line: rgba(255, 255, 255, .16);
+  --line-2: rgba(255, 255, 255, .32);
+  --accent: #7fd3ff;        --accent-rgb: 127, 211, 255;
+  --accent-2: #c0eaff;      --on-accent: #003656;
+  --btn: #ffffff;           --btn-fg: #003656;       --btn-hover: #7fd3ff;
+  --error: #ffb3ad;
+  --city-line: 226, 238, 246; --city-accent: 127, 211, 255; --city-warm: 255, 205, 140;
+  --city-wall: rgba(0, 48, 77, .94); --city-roof: rgba(0, 66, 104, .96); --city-roof2: rgba(0, 78, 122, .97);
+  --city-ink: 1.15;
+  background-color: var(--bg); color: var(--fg); color-scheme: dark;
+}
+
+/* Lo que en oscuro era brillo, en claro es sombra suave */
+:root .nav::before { background: rgba(255, 255, 255, .96); box-shadow: 0 10px 34px -16px rgba(0, 54, 86, .35); }
+:root .nav.is-scrolled::before { background: rgba(255, 255, 255, .96); }
+:root :is(.card, .pillar, .estate__col, .tech__panel, .config__preview) {
+  background: var(--surface);
+  --ring: 0 0 0 7px var(--bg-2), 0 0 0 8px var(--line);
+  box-shadow: var(--ring), 0 24px 48px -30px rgba(0, 54, 86, .35);
+}
+:root :is(.card__visual, .panel__photo, .card.s-6 .card__visual)::after { background: none; }
+:root .panel__photo img { filter: none; }
+:root .card__go { background: #fff; color: #003656; }
+:root .card:hover .card__go { background: #003656; color: #fff; }
+:root .btn--solid i { background: rgba(255, 255, 255, .18); }
+:root :is(.hero, .contact) .btn--solid i { background: rgba(0, 54, 86, .12); }
+:root .gate__caption h2 { color: #fff; }
+:root .gate__caption .btn { --btn: #fff; --btn-fg: #003656; --btn-hover: #d9ebf7; }
+:root .gate__caption .btn i { background: rgba(0, 54, 86, .12); }
+:root .loader__mark { filter: none; }
+:root .noise { opacity: .025; }
+:root .glitch::after { color: #3d9fd0; }
+:root .cursor { mix-blend-mode: normal; }
+:root .cursor span { background: rgba(0, 150, 215, .5); }
