@@ -1,0 +1,1569 @@
+{
+  "edificios": [
+    {
+      "ruta": "edificio-gongora",
+      "nombre": "Edificio Góngora",
+      "ciudad": "Pontevedra",
+      "estado": "venta",
+      "direccion": "Avenida Eduardo Pondal nº 55, Pontevedra",
+      "texto": [
+        "Edificio residencial de 17 viviendas de dos y tres dormitorios, con diseño funcional y acabados de alta calidad. Tiene tres fachadas exteriores.",
+        "El solar linda con la Avenida de Eduardo Pondal, en chaflán con Rúa Poza dos Canos, y con la Rúa Barreiriñas, que es peatonal. El edificio tiene planta baja comercial y tres plantas de sótano para plazas de garaje y trasteros. El acceso peatonal y rodado es por la Avenida de Eduardo Pondal."
+      ],
+      "calidades": [
+        "Fachada trasventilada de granito gris",
+        "Calefacción por suelo radiante y agua caliente por aerotermia centralizada",
+        "Ventilación individual con recuperador de calor",
+        "Domótica para calefacción, persianas e iluminación",
+        "Carpintería exterior de aluminio con rotura de puente térmico y doble acristalamiento",
+        "Persianas de aluminio motorizadas",
+        "Suelo de tarima vinílica en toda la vivienda",
+        "Armarios empotrados con cajoneras e iluminación interior",
+        "Puerta de entrada blindada",
+        "Terrazas con porcelánico antideslizante",
+        "Aislamiento acústico entre viviendas y frente a ruidos de impacto",
+        "Sistema de recepción de paquetería en zonas comunes"
+      ],
+      "mapa": [
+        "42.425475",
+        "-8.636769"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Planos-Gongora-24.08.2026.pdf" },
+        { "titulo": "Memoria de calidades", "archivo": "20251219-dossier-edificio-gongora-DEFINITIVO.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Vivienda A",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda B",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": true },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda C",
+          "inmuebles": [
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "texto": "Infografía del edificio desde la avenida", "w": 1280, "h": 1600 },
+        { "f": "02", "texto": "Infografía de la fachada", "w": 1280, "h": 1600 },
+        { "f": "03", "texto": "Infografía del salón", "w": 1600, "h": 1231 },
+        { "f": "04", "texto": "Infografía de un dormitorio", "w": 1600, "h": 1231 },
+        { "f": "05", "texto": "Infografía del baño", "w": 1600, "h": 1231 }
+      ],
+      "viviendas": [
+        {
+          "nombre": "Vivienda B, 4º",
+          "datos": [
+            "3 dormitorios",
+            "2 baños y aseo",
+            "3 terrazas",
+            "125,40 m² útiles",
+            "144,90 m² construidos"
+          ]
+        }
+      ]
+    },
+    {
+      "ruta": "casares",
+      "nombre": "Urbanización Casares Golf",
+      "ciudad": "Málaga",
+      "estado": "venta",
+      "direccion": "Casares, Málaga",
+      "texto": [
+        "Viviendas en Casares, en la Costa del Sol."
+      ],
+      "calidades": [],
+      "mapa": null,
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "texto": "Zona común con piscina", "w": 1574, "h": 900 },
+        { "f": "02", "texto": "Entrada a la urbanización", "w": 1600, "h": 1067 },
+        { "f": "03", "texto": "Piscina y jardín", "w": 1600, "h": 1067 },
+        { "f": "04", "texto": "Salón con salida a la terraza", "w": 1600, "h": 1067 },
+        { "f": "05", "texto": "Salón y cocina abierta", "w": 1541, "h": 1027 },
+        { "f": "06", "texto": "Dormitorio con armario empotrado", "w": 1541, "h": 1027 },
+        { "f": "07", "texto": "Armario empotrado", "w": 1600, "h": 1067 },
+        { "f": "08", "texto": "Baño con ducha", "w": 1541, "h": 1027 },
+        { "f": "09", "texto": "Baño", "w": 1541, "h": 1027 },
+        { "f": "10", "texto": "Cocina con isla", "w": 1541, "h": 1027 },
+        { "f": "11", "texto": "Cocina equipada", "w": 1541, "h": 1027 },
+        { "f": "12", "texto": "Terraza", "w": 1541, "h": 1027 },
+        { "f": "13", "texto": "Terraza superior", "w": 1541, "h": 1027 },
+        { "f": "14", "texto": "Terraza con pérgola y comedor", "w": 1600, "h": 1067 },
+        { "f": "15", "texto": "Terraza con acceso a la vivienda", "w": 1560, "h": 1041 },
+        { "f": "16", "texto": "Terraza con vistas", "w": 1560, "h": 1041 },
+        { "f": "17", "texto": "Terraza cubierta", "w": 1600, "h": 1067 },
+        { "f": "18", "texto": "Salón amueblado", "w": 1560, "h": 1041 },
+        { "f": "19", "texto": "Baño con doble lavabo", "w": 1600, "h": 1067 },
+        { "f": "20", "texto": "Dormitorio principal", "w": 1600, "h": 1067 },
+        { "f": "21", "texto": "Salón comedor", "w": 1600, "h": 1067 },
+        { "f": "22", "texto": "Baño", "w": 1600, "h": 1067 },
+        { "f": "23", "texto": "Dormitorio con salida al exterior", "w": 1600, "h": 1067 }
+      ]
+    },
+    {
+      "ruta": "edificio-berceo",
+      "nombre": "Edificio Berceo",
+      "ciudad": "Pontevedra",
+      "estado": "completo",
+      "direccion": "Avenida Eduardo Pondal, esquina Rúa 12 de Novembro y calle peatonal, Pontevedra",
+      "texto": [],
+      "calidades": [
+        "Fachada principal trasventilada de granito gris",
+        "Carpintería exterior de aluminio lacado con acristalamiento climalit",
+        "Armarios empotrados, forrados y divididos",
+        "Puertas interiores lacadas",
+        "Suelos de tarima vinílica en toda la vivienda",
+        "Baños alicatados en cerámica, con plato de ducha y mampara",
+        "Falso techo en toda la vivienda",
+        "Ascensor con llegada a sótano",
+        "Videoportero"
+      ],
+      "mapa": [
+        "42.424838",
+        "-8.636387"
+      ],
+      "documentos": [
+        { "titulo": "Memoria de calidades", "archivo": "MEMORIA-CALIDADES-BERCEO-3a-Definitiva-11.03.24.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Vivienda A",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda B",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda C",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda D",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda E",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda F",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda G",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda H",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda I",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda J",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda K",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda L",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda M",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda N",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda O",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda P",
+          "inmuebles": [
+            { "n": "7º", "libre": false },
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Vivienda Q",
+          "inmuebles": [
+            { "n": "6º", "libre": false },
+            { "n": "5º", "libre": false },
+            { "n": "4º", "libre": false },
+            { "n": "3º", "libre": false },
+            { "n": "2º", "libre": false },
+            { "n": "1º", "libre": false }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "texto": "Vista del edificio en la rotonda", "w": 1600, "h": 1361 },
+        { "f": "02", "texto": "Vista de la fachada", "w": 1600, "h": 1131 },
+        { "f": "03", "texto": "Armarios y puerta interior", "w": 1600, "h": 1200 },
+        { "f": "04", "texto": "Baño con ducha", "w": 1200, "h": 1600 },
+        { "f": "05", "texto": "Pasillo", "w": 1200, "h": 1600 },
+        { "f": "06", "texto": "Salón y dormitorio", "w": 1600, "h": 1200 },
+        { "f": "07", "texto": "Baño", "w": 900, "h": 1600 },
+        { "f": "08", "texto": "Interior de un armario", "w": 901, "h": 1600 },
+        { "f": "09", "texto": "Vista aérea de la obra", "w": 1600, "h": 900 },
+        { "f": "10", "texto": "Cimentación de la obra", "w": 1280, "h": 720 },
+        { "f": "11", "texto": "Vista aérea durante la obra", "w": 1600, "h": 900 },
+        { "f": "12", "texto": "Vista aérea de la estructura", "w": 1600, "h": 900 },
+        { "f": "13", "texto": "Maqueta del edificio", "w": 1600, "h": 1185 },
+        { "f": "14", "texto": "Maqueta del edificio", "w": 1600, "h": 1200 }
+      ]
+    },
+    {
+      "ruta": "edificio-cantares",
+      "nombre": "Edificio Cantares",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Calle Ramón Peña nº 9, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.4272915",
+        "-8.6501588"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 1600, "h": 1119 }
+      ]
+    },
+    {
+      "ruta": "urbanizacion-villa-matilde",
+      "nombre": "Urbanización Villa Matilde",
+      "ciudad": "Málaga",
+      "estado": "venta",
+      "direccion": "Manilva, Málaga",
+      "texto": [
+        "En el término municipal de Manilva, provincia de Málaga, se encuentra la urbanización Villa Matilde, compuesta de cuatro bloques de viviendas y locales comerciales, con amplias zonas verdes y magníficas vistas, disfrutando siempre del entorno que le proporciona la Costa del Sol."
+      ],
+      "calidades": [
+        "Carpintería exterior de aluminio lacado con doble acristalamiento climalit",
+        "Carpintería interior en roble",
+        "Armarios empotrados forrados, con maletero",
+        "Puerta blindada en el acceso a la vivienda",
+        "Zonas comunes y escaleras en mármol",
+        "Suelos de vivienda en porcelánico",
+        "Ascensor con llegada al garaje",
+        "Videoportero en color",
+        "Aislamiento térmico y acústico",
+        "Agua caliente con acumulador eléctrico y placas solares",
+        "Aire acondicionado frío/calor en cada vivienda"
+      ],
+      "mapa": [
+        "36.3634837",
+        "-5.2293236"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Villa-Matilde-A5.pdf" },
+        { "titulo": "Memoria de calidades", "archivo": "MemoriaMaterialesMALAGA.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Bloque A2",
+          "inmuebles": [
+            { "n": "Vivienda A", "libre": false },
+            { "n": "Vivienda B", "libre": false },
+            { "n": "Vivienda C", "libre": false },
+            { "n": "Vivienda D", "libre": false },
+            { "n": "Vivienda E", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Bloque A4",
+          "inmuebles": [
+            { "n": "4ºG", "libre": false },
+            { "n": "3ºG", "libre": false },
+            { "n": "2ºG", "libre": false },
+            { "n": "1ºG", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Bloque A5",
+          "inmuebles": [
+            { "n": "4ºE", "libre": false },
+            { "n": "3ºE", "libre": false },
+            { "n": "2ºE", "libre": false },
+            { "n": "1ºE", "libre": true },
+            { "n": "4ºF", "libre": false },
+            { "n": "3ºF", "libre": false },
+            { "n": "2ºF", "libre": false },
+            { "n": "1ºF", "libre": true },
+            { "n": "4ºG", "libre": false },
+            { "n": "3ºG", "libre": false },
+            { "n": "2ºG", "libre": false },
+            { "n": "1ºG", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Otros",
+          "inmuebles": [
+            { "n": "Garajes", "libre": true },
+            { "n": "Bodegas", "libre": true },
+            { "n": "Locales comerciales", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "texto": "Vista de un bloque", "w": 1600, "h": 1010 },
+        { "f": "02", "texto": "Bloques de la urbanización", "w": 900, "h": 583 },
+        { "f": "03", "texto": "Bloques de la urbanización", "w": 900, "h": 582 },
+        { "f": "04", "texto": "Bloques de la urbanización", "w": 900, "h": 593 },
+        { "f": "05", "texto": "Bloques de la urbanización", "w": 900, "h": 675 },
+        { "f": "06", "texto": "Bloques de la urbanización", "w": 675, "h": 900 },
+        { "f": "07", "texto": "Bloques de la urbanización", "w": 900, "h": 675 },
+        { "f": "08", "texto": "Infografía de un bloque", "w": 1600, "h": 1067 },
+        { "f": "09", "texto": "Fachada de un bloque", "w": 1600, "h": 720 },
+        { "f": "10", "texto": "Fachada de un bloque", "w": 1600, "h": 720 }
+      ],
+      "viviendas": [
+        {
+          "nombre": "Bloque A5, 1ºE",
+          "datos": [
+            "80,93 m² útiles",
+            "14,38 m² de terraza",
+            "91,56 m² construidos"
+          ]
+        },
+        {
+          "nombre": "Bloque A5, 1ºF",
+          "datos": [
+            "79,84 m² útiles",
+            "14,06 m² de terraza",
+            "90,87 m² construidos"
+          ]
+        },
+        {
+          "nombre": "Bloque A5, 1ºG",
+          "datos": [
+            "92,74 m² útiles",
+            "21,75 m² de terraza",
+            "102,73 m² construidos"
+          ]
+        }
+      ]
+    },
+    {
+      "ruta": "edificio-follas-novas",
+      "nombre": "Edificio Follas Novas",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Rúa Rosalía de Castro, Pontevedra",
+      "texto": [
+        "Edificio de 19 viviendas en la Rúa Rosalía de Castro."
+      ],
+      "calidades": [],
+      "mapa": [
+        "42.4272284",
+        "-8.6496871"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 1100, "h": 797 },
+        { "f": "02", "w": 1100, "h": 797 }
+      ]
+    },
+    {
+      "ruta": "edificio-clarin",
+      "nombre": "Edificio Clarín",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Rúa Río das Leitugas nº 5, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.4267929",
+        "-8.634296"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 1600, "h": 1200 }
+      ]
+    },
+    {
+      "ruta": "urbanizacion-ma-teresa",
+      "nombre": "Urbanización Mª Teresa",
+      "ciudad": "Málaga",
+      "estado": "obra",
+      "direccion": "Ctra. de Sabinillas a Manilva, km 0, Sabinillas, Manilva (Málaga)",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "36.368616",
+        "-5.230319"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 1167, "h": 435 }
+      ]
+    },
+    {
+      "ruta": "edificio-tesoro",
+      "nombre": "Edificio Tesoro",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "C/ La Barca nº 18, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.433092",
+        "-8.6517909"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 823, "h": 629 }
+      ]
+    },
+    {
+      "ruta": "263",
+      "nombre": "Edificio Andrés Muruais",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Andrés Muruais nº 1, Pontevedra",
+      "texto": [
+        "Sede de nuestras oficinas centrales."
+      ],
+      "calidades": [],
+      "mapa": [
+        "42.4296105",
+        "-8.6436807"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 1000, "h": 657 }
+      ]
+    },
+    {
+      "ruta": "edificio-reyes-catolicos",
+      "nombre": "Edificio Reyes Católicos",
+      "ciudad": "Oviedo",
+      "estado": "obra",
+      "direccion": "C/ Reyes Católicos nº 3 y 5, esquina C/ La Habana nº 1, 3, 5 y 7 y C/ Méjico nº 4 y 6, Oviedo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "43.372727",
+        "-5.834570"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Plano-locales-Reyes-Catolicos.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta / Alquiler",
+          "inmuebles": [
+            { "n": "Local 3D", "libre": true },
+            { "n": "Local 3C", "libre": true },
+            { "n": "Local 3A", "libre": true },
+            { "n": "Local 1B", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 1212, "h": 546 }
+      ]
+    },
+    {
+      "ruta": "edificio-uxio",
+      "nombre": "Edificio Uxio",
+      "ciudad": "Portonovo",
+      "estado": "obra",
+      "direccion": "Ctra. de la Lanzada nº 36, Portonovo, Sanxenxo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.396167",
+        "-8.828740"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 760, "h": 583 }
+      ]
+    },
+    {
+      "ruta": "edificio-camelias",
+      "nombre": "Edificio Camelias",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avda. Juan Carlos I, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.4247937",
+        "-8.6311622"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 955, "h": 638 }
+      ]
+    },
+    {
+      "ruta": "edificio-riazor",
+      "nombre": "Edificio Riazor",
+      "ciudad": "A Coruña",
+      "estado": "obra",
+      "direccion": "Avda. Rubine, A Coruña",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "43.3678097",
+        "-8.4113881"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 544, "h": 599 }
+      ]
+    },
+    {
+      "ruta": "edificio-chapi",
+      "nombre": "Edificio Chapi",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Rúa da Estación nº 7, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.422738",
+        "-8.638664"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 924, "h": 624 }
+      ]
+    },
+    {
+      "ruta": "edificio-barlovento",
+      "nombre": "Edificio Barlovento",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avenida de Uruguay, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.433646",
+        "-8.651131"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 735, "h": 578 }
+      ]
+    },
+    {
+      "ruta": "edificio-sotavento",
+      "nombre": "Edificio Sotavento",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avenida Uruguay, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.435807",
+        "-8.647983"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 1006, "h": 501 }
+      ]
+    },
+    {
+      "ruta": "edificio-castelao",
+      "nombre": "Edificio Castelao",
+      "ciudad": "Vigo",
+      "estado": "obra",
+      "direccion": "Rúa Teixugueiras 25, Vigo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.207645",
+        "-8.758696"
+      ],
+      "documentos": [
+        { "titulo": "Planos locales", "archivo": "Castelao-Locales.pdf" },
+        { "titulo": "Planos oficinas", "archivo": "Castelao-Oficinas.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Oficinas entreplanta", "libre": true },
+            { "n": "Local 1", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Oficinas entreplanta", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 594, "h": 638 }
+      ]
+    },
+    {
+      "ruta": "edificio-asorey",
+      "nombre": "Edificio Asorey",
+      "ciudad": "Sanxenxo",
+      "estado": "obra",
+      "direccion": "Calle Constitución, Sanxenxo, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.402213",
+        "-8.803363"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 743, "h": 722 }
+      ]
+    },
+    {
+      "ruta": "edificio-cisnes",
+      "nombre": "Edificio Cisnes",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avenida de Lugo 11, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.428773",
+        "-8.627988"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 546, "h": 552 }
+      ]
+    },
+    {
+      "ruta": "edificio-murguia",
+      "nombre": "Edificio Murguia",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Plaza de Barcelos nº 24 y 25, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.431542",
+        "-8.640983"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 1280, "h": 960 }
+      ]
+    },
+    {
+      "ruta": "edificio-baroja",
+      "nombre": "Edificio Baroja",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "C/ Pintor Manuel Colmeiro nº 8, 10 y 12, C/ Pintor Urbano Lugrís nº 5 y C/ Pintor Virxilio Blanco nº 9, 11, 13 y 15, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.422067",
+        "-8.640097"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Baroja_Planos.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 1", "libre": true },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": false },
+            { "n": "Local 4", "libre": false },
+            { "n": "Local 5", "libre": false },
+            { "n": "Local 6", "libre": false },
+            { "n": "Local 7", "libre": false },
+            { "n": "Local 8", "libre": false },
+            { "n": "Local 9", "libre": false },
+            { "n": "Local 10", "libre": false },
+            { "n": "Local 11", "libre": false },
+            { "n": "Local 12", "libre": false },
+            { "n": "Local 13", "libre": false },
+            { "n": "Local 14", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 891, "h": 483 }
+      ]
+    },
+    {
+      "ruta": "edificio-alexandre-boveda",
+      "nombre": "Edificio Alexandre Bóveda",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avda. de Vigo nº 108 y 110 y Rúa do Pino nº 1, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.418549",
+        "-8.638721"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Alexandre-Boveda_180331.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta / Alquiler",
+          "inmuebles": [
+            { "n": "Bajo comercial 1", "libre": true },
+            { "n": "Bajo comercial 2", "libre": true },
+            { "n": "Bajo", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 1030, "h": 571 }
+      ]
+    },
+    {
+      "ruta": "edificio-larra",
+      "nombre": "Edificio Larra",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Camino del Gorgullón nº 16 y C/ Curtidoira nº 1 y 3, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.425847",
+        "-8.638046"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Plano-Bajos-Larra.pdf" }
+      ],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 431, "h": 724 }
+      ]
+    },
+    {
+      "ruta": "edificio-azorin",
+      "nombre": "Edificio Azorín",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "C/ Ponte Boleira nº 3 y 5, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.424903",
+        "-8.638844"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Plano-Bajo-Azorin.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Bajo Comercial", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 1022, "h": 595 }
+      ]
+    },
+    {
+      "ruta": "edificio-quevedo",
+      "nombre": "Edificio Quevedo",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Plaza Curtidoira nº 5 – 6, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.425576",
+        "-8.638011"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Plano-Local-Quevedo.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 1", "libre": true },
+            { "n": "Local 2", "libre": true },
+            { "n": "Local 3", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local 1", "libre": false },
+            { "n": "Local 2", "libre": true },
+            { "n": "Local 3", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 424, "h": 404 }
+      ]
+    },
+    {
+      "ruta": "edificio",
+      "nombre": "Edificio Brétema",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "C/ Rosalía de Castro nº 50–52, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.426574",
+        "-8.649970"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 340, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-rosalia",
+      "nombre": "Edificio Rosalía",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Rúa Rosalía de Castro, 46, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.427126",
+        "-8.649171"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 240, "h": 340 },
+        { "f": "02", "w": 511, "h": 340 },
+        { "f": "03", "w": 340, "h": 340 },
+        { "f": "04", "w": 340, "h": 340 },
+        { "f": "05", "w": 340, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-vigo",
+      "nombre": "Edificio Vigo",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avda. de Vigo nº 46, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.421891",
+        "-8.639218"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Edificio-Vigo-Planos_180331.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta / Alquiler",
+          "inmuebles": [
+            { "n": "Locales comerciales", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 491, "h": 340 },
+        { "f": "02", "w": 290, "h": 340 },
+        { "f": "03", "w": 511, "h": 340 },
+        { "f": "04", "w": 511, "h": 340 },
+        { "f": "05", "w": 316, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-los-llorones",
+      "nombre": "Edificio Los Llorones",
+      "ciudad": "Vigo",
+      "estado": "obra",
+      "direccion": "C/ Urzaiz nº 121 A, esquina Travesía de Vigo nº 2, Vigo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.231651",
+        "-8.709202"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Llorones-Planos.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Oficina 1", "libre": true },
+            { "n": "Oficina 2", "libre": false },
+            { "n": "Oficina 3", "libre": true },
+            { "n": "Plazas de garaje", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Oficina 1", "libre": true },
+            { "n": "Oficina 2", "libre": false },
+            { "n": "Oficina 3", "libre": false }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 416, "h": 340 },
+        { "f": "02", "w": 397, "h": 340 },
+        { "f": "03", "w": 511, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-andurina",
+      "nombre": "Edificio Anduriña",
+      "ciudad": "Vigo",
+      "estado": "obra",
+      "direccion": "Calle Anduriña nº 8, Vigo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.223234",
+        "-8.708263"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 340, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-sirena",
+      "nombre": "Edificio Sirena",
+      "ciudad": "Sanxenxo",
+      "estado": "obra",
+      "direccion": "C/ Vigo nº 4, Sanxenxo, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.401914",
+        "-8.813571"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Plano-Bajos-Edificio-Sirena.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 1", "libre": false },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": false },
+            { "n": "Local 4", "libre": true },
+            { "n": "Garajes", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local 1", "libre": false },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": false },
+            { "n": "Local 4", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 946, "h": 1600 },
+        { "f": "02", "w": 1500, "h": 1178 }
+      ]
+    },
+    {
+      "ruta": "edificio-mimoseira",
+      "nombre": "Edificio Mimoseira",
+      "ciudad": "Sanxenxo",
+      "estado": "obra",
+      "direccion": "Avda. Luis Rocafort, esquina C/ Castelao nº 24, Sanxenxo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.403063",
+        "-8.812733"
+      ],
+      "documentos": [],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Plazas de garaje", "libre": true },
+            { "n": "Trasteros", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 479, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-valleinclan",
+      "nombre": "Edificio Valleinclán",
+      "ciudad": "Sanxenxo",
+      "estado": "obra",
+      "direccion": "",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.401110",
+        "-8.816032"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 228, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-a-barca",
+      "nombre": "Edificio A Barca",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.432912",
+        "-8.652079"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 578, "h": 340 },
+        { "f": "02", "w": 571, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "edificio-san-pedro-de-alcantara",
+      "nombre": "Edificio San Pedro de Alcántara",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "C/ San Pedro Alcántara nº 7, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.426257",
+        "-8.642064"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "San-Pedro-Alcantara-Plano-Local-1.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 3", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local 3", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 1000, "h": 1000 },
+        { "f": "02", "w": 373, "h": 340 },
+        { "f": "03", "w": 340, "h": 340 },
+        { "f": "04", "w": 511, "h": 340 },
+        { "f": "05", "w": 511, "h": 340 },
+        { "f": "06", "w": 511, "h": 340 },
+        { "f": "07", "w": 473, "h": 340 }
+      ]
+    },
+    {
+      "ruta": "complejo-residencial-campolongo",
+      "nombre": "Complejo residencial Campolongo",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Plaza Veiga da Eira nº 1 a 10, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.424256",
+        "-8.646351"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Campolongo_Planos_Locales-1.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Garajes", "libre": true },
+            { "n": "Locales comerciales", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Oficinas", "libre": false },
+            { "n": "Locales comerciales", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 900, "h": 606 },
+        { "f": "02", "w": 900, "h": 610 },
+        { "f": "03", "w": 412, "h": 309 },
+        { "f": "04", "w": 232, "h": 309 },
+        { "f": "05", "w": 232, "h": 309 },
+        { "f": "06", "w": 232, "h": 309 },
+        { "f": "07", "w": 232, "h": 309 },
+        { "f": "08", "w": 232, "h": 309 },
+        { "f": "09", "w": 232, "h": 309 },
+        { "f": "10", "w": 232, "h": 309 },
+        { "f": "11", "w": 412, "h": 309 },
+        { "f": "12", "w": 412, "h": 309 },
+        { "f": "13", "w": 412, "h": 309 },
+        { "f": "14", "w": 232, "h": 309 },
+        { "f": "15", "w": 232, "h": 309 },
+        { "f": "16", "w": 412, "h": 309 },
+        { "f": "17", "w": 412, "h": 309 },
+        { "f": "18", "w": 900, "h": 506 }
+      ]
+    },
+    {
+      "ruta": "edificio-palacio",
+      "nombre": "Edificio Palacio",
+      "ciudad": "Oviedo",
+      "estado": "obra",
+      "direccion": "Calle Río Caudal nº 9, Oviedo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "43.367478",
+        "-5.833252"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Plano-locales-Edificio-Palacio.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 1", "libre": true },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": true },
+            { "n": "Local 4", "libre": false },
+            { "n": "Local 5", "libre": false },
+            { "n": "Local 6", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local 1", "libre": true },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": true },
+            { "n": "Local 4", "libre": false },
+            { "n": "Local 5", "libre": false },
+            { "n": "Local 6", "libre": false }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 300, "h": 400 },
+        { "f": "02", "w": 462, "h": 309 },
+        { "f": "03", "w": 207, "h": 309 },
+        { "f": "04", "w": 207, "h": 309 },
+        { "f": "05", "w": 462, "h": 309 },
+        { "f": "06", "w": 207, "h": 309 },
+        { "f": "07", "w": 462, "h": 309 },
+        { "f": "08", "w": 462, "h": 309 },
+        { "f": "09", "w": 207, "h": 309 },
+        { "f": "10", "w": 462, "h": 309 },
+        { "f": "11", "w": 207, "h": 309 },
+        { "f": "12", "w": 207, "h": 309 },
+        { "f": "13", "w": 207, "h": 309 },
+        { "f": "14", "w": 462, "h": 309 },
+        { "f": "15", "w": 300, "h": 400 }
+      ]
+    },
+    {
+      "ruta": "edificio-eirina",
+      "nombre": "Edificio Eiriña",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avda. José Malvar Figueroa nº 1, 3 y 5 y Plaza Canos nº 1, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.428782",
+        "-8.633976"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Locales-Edificio-Eirina.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 1", "libre": false },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": false },
+            { "n": "Local 4", "libre": false },
+            { "n": "Local 5", "libre": true },
+            { "n": "Local 6", "libre": true },
+            { "n": "Local 7", "libre": true },
+            { "n": "Local 8", "libre": false }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local 1", "libre": false },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": false },
+            { "n": "Local 4", "libre": false },
+            { "n": "Local 5", "libre": true },
+            { "n": "Local 6", "libre": true },
+            { "n": "Local 7", "libre": true },
+            { "n": "Local 8", "libre": false }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 500, "h": 295 },
+        { "f": "02", "w": 481, "h": 303 }
+      ]
+    },
+    {
+      "ruta": "edificio-baile-do-pino",
+      "nombre": "Edificio Baile do Pino",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Avenida de Vigo nº 59-61, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.421447",
+        "-8.639093"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "local-avda-vigo-59-61.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Garajes", "libre": true },
+            { "n": "Local comercial", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local comercial", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 500, "h": 375 }
+      ]
+    },
+    {
+      "ruta": "edificio-cervantes",
+      "nombre": "Edificio Cervantes",
+      "ciudad": "Pontevedra",
+      "estado": "obra",
+      "direccion": "Calle Eduardo Pondal 26-28, Pontevedra",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.426708",
+        "-8.638417"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "Locales-Cervantes.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 1", "libre": true },
+            { "n": "Local 2", "libre": true },
+            { "n": "Local 3", "libre": true },
+            { "n": "Local 4", "libre": false },
+            { "n": "Local 5", "libre": false },
+            { "n": "Local 6", "libre": false },
+            { "n": "Local 7", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local 1", "libre": true },
+            { "n": "Local 2", "libre": false },
+            { "n": "Local 3", "libre": false },
+            { "n": "Local 4", "libre": false },
+            { "n": "Local 5", "libre": false },
+            { "n": "Local 6", "libre": false },
+            { "n": "Local 7", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 500, "h": 375 },
+        { "f": "02", "w": 500, "h": 375 }
+      ]
+    },
+    {
+      "ruta": "edificio-cabanillas",
+      "nombre": "Edificio Cabanillas",
+      "ciudad": "Sanxenxo",
+      "estado": "obra",
+      "direccion": "Calle Progreso nº 24-26, Sanxenxo",
+      "texto": [],
+      "calidades": [],
+      "mapa": [
+        "42.401640",
+        "-8.804584"
+      ],
+      "documentos": [
+        { "titulo": "Planos", "archivo": "LocalesCabanillas.pdf" }
+      ],
+      "disponibilidad": [
+        {
+          "grupo": "Venta",
+          "inmuebles": [
+            { "n": "Local 1", "libre": false },
+            { "n": "Local 2", "libre": true },
+            { "n": "Local 3", "libre": true },
+            { "n": "Garaje con trastero", "libre": true }
+          ]
+        },
+        {
+          "grupo": "Alquiler",
+          "inmuebles": [
+            { "n": "Local 1", "libre": false },
+            { "n": "Local 2", "libre": true },
+            { "n": "Local 3", "libre": true }
+          ]
+        }
+      ],
+      "fotos": [
+        { "f": "01", "w": 1000, "h": 690 }
+      ]
+    },
+    {
+      "ruta": "edificio-vistalegre",
+      "nombre": "Edificio Vistalegre",
+      "ciudad": "Oviedo",
+      "estado": "obra",
+      "direccion": "Calle Amsterdam nº 1-3-5, Oviedo",
+      "texto": [
+        "En una de las zonas de mayor expansión de la ciudad, promoción de 78 viviendas de 2 y 3 dormitorios, situada frente al centro comercial Los Prados y al Hospital Central de Asturias, con comunicación inmediata con la autovía Oviedo-Avilés-Gijón."
+      ],
+      "calidades": [],
+      "mapa": [
+        "43.373108",
+        "-5.831751"
+      ],
+      "documentos": [],
+      "disponibilidad": [],
+      "fotos": [
+        { "f": "01", "w": 500, "h": 375 },
+        { "f": "02", "w": 350, "h": 400 },
+        { "f": "03", "w": 350, "h": 400 },
+        { "f": "04", "w": 350, "h": 400 },
+        { "f": "05", "w": 350, "h": 400 },
+        { "f": "06", "w": 350, "h": 400 },
+        { "f": "07", "w": 350, "h": 400 }
+      ]
+    }
+  ],
+  "parking": {
+    "fotos": [
+      { "f": "01", "texto": "Entrada al parking", "w": 1100, "h": 384 },
+      { "f": "02", "texto": "Entrada al parking", "w": 980, "h": 342 },
+      { "f": "03", "texto": "Cartel del parking", "w": 980, "h": 342 },
+      { "f": "04", "texto": "Interior del parking", "w": 980, "h": 342 },
+      { "f": "05", "texto": "Interior del parking", "w": 980, "h": 342 },
+      { "f": "06", "texto": "Interior del parking", "w": 980, "h": 342 },
+      { "f": "07", "texto": "Interior del parking", "w": 980, "h": 342 },
+      { "f": "08", "texto": "Cabina de control", "w": 980, "h": 342 }
+    ]
+  }
+}

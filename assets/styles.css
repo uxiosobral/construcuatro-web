@@ -234,9 +234,8 @@ p { margin: 0; }
 .card__foot b { color: var(--fg); font-weight: 500; }
 .tag { padding: 4px 10px; border-radius: 999px; border: 1px solid; }
 .tag--venta { color: var(--accent); }
-.tag--obra { color: var(--muted); }
-.source { color: var(--muted); margin-top: 28px; font-size: 12px; }
-.source a { color: var(--fg); border-bottom: 1px solid var(--line-2); }
+.tag--obra, .tag--completo { color: var(--muted); }
+.cards__more { margin-top: 32px; }
 .progress { margin-top: 18px; height: 2px; background: var(--line); position: relative; }
 .progress span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); transition: width 1.6s var(--ease); }
 .card.is-in .progress span { width: var(--p); }
@@ -361,6 +360,7 @@ h2.big { font-size: clamp(44px, 7vw, 112px); margin-bottom: 48px; }
 .estate__col li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
 .estate__col li em { font-style: normal; color: var(--muted); font-size: 12px; padding-top: 4px; }
 .estate__col li.more { color: var(--muted); font-size: 14px; }
+.estate__col li a:hover { color: var(--accent); }
 .estate__links { display: flex; gap: 8px; }
 .estate__links a { flex: 1; text-align: center; padding: 12px; border: 1px solid var(--line-2); border-radius: 999px; transition: background .3s, color .3s, border-color .3s; }
 .estate__links a:hover { background: var(--accent); color: #03131f; border-color: var(--accent); }
@@ -408,8 +408,8 @@ main:focus { outline: none; }
 .skip:focus { transform: none; }
 
 /* Zona de toque más grande que el texto, sin cambiar el aspecto */
-.nav__links a, .source a, .panel__note a, .tech__list a, .contact__info a, .check a, .footer__row a { position: relative; }
-.nav__links a::before, .source a::before, .panel__note a::before, .tech__list a::before, .contact__info a::before, .check a::before, .footer__row a::before { content: ""; position: absolute; inset: -12px -8px; }
+.nav__links a, .estate__col li a, .panel__note a, .tech__list a, .contact__info a, .check a, .footer__row a { position: relative; }
+.nav__links a::before, .estate__col li a::before, .panel__note a::before, .tech__list a::before, .contact__info a::before, .check a::before, .footer__row a::before { content: ""; position: absolute; inset: -12px -8px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
