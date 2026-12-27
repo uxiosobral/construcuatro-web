@@ -1,33 +1,34 @@
 :root {
-  --bg: #03131f;
-  --bg-2: #062031;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-2: rgba(255, 255, 255, 0.18);
-  --fg: #eef4f8;
-  --muted: #7f97a8;
-  --accent: #5cc8ff;
+  --bg: #ffffff;
+  --bg-2: #f1f6fa;
+  --line: rgba(0, 54, 86, .13);
+  --line-2: rgba(0, 54, 86, .26);
+  --fg: #003656;
+  --muted: #55707f;
+  --accent: #006fa8;
   --brand: #003656;
-  --accent-2: #a9e4ff;
-  --bg-rgb: 3, 19, 31;
-  --bg2-rgb: 6, 32, 49;
-  --accent-rgb: 92, 200, 255;
-  --sheen-rgb: 255, 255, 255;
-  --text: #b7c7d3;
-  --error: #ff8a8a;
-  --on-accent: #03131f;
-  --btn: var(--accent);
-  --btn-fg: #0a0a0a;
-  --btn-hover: #fff;
-  --on-fg: #000;
-  --scrim-rgb: 3, 19, 31;
+  --accent-2: #3d9fd0;
+  --bg-rgb: 255, 255, 255;
+  --bg2-rgb: 241, 246, 250;
+  --accent-rgb: 0, 111, 168;
+  --sheen-rgb: 0, 54, 86;
+  --text: #2f5269;
+  --error: #b3261e;
+  --on-accent: #fff;
+  --btn: #003656;
+  --btn-fg: #fff;
+  --btn-hover: #006fa8;
+  --on-fg: #fff;
+  --scrim-rgb: 0, 40, 64;
   /* Ciudad de la portada (main.js lee estos valores) */
-  --city-line: 226, 238, 246;
-  --city-accent: 92, 200, 255;
-  --city-warm: 255, 205, 140;
-  --city-wall: rgba(4, 22, 36, .94);
-  --city-roof: rgba(8, 33, 52, .96);
-  --city-roof2: rgba(11, 42, 64, .97);
-  --city-ink: 1;
+  --city-line: 0, 54, 86;
+  --city-accent: 0, 122, 186;
+  --city-warm: 255, 190, 92;
+  --city-wall: rgba(255, 255, 255, .94);
+  --city-roof: rgba(236, 244, 250, .97);
+  --city-roof2: rgba(214, 232, 244, .97);
+  --city-ink: 1.25;
+  --surface: #fff;
   --radius: 18px;
   --pad: clamp(20px, 5vw, 72px);
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -36,7 +37,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; color-scheme: dark; }
+html { scroll-behavior: smooth; color-scheme: light; }
 a, button, label, input, select { touch-action: manipulation; }
 body {
   margin: 0;

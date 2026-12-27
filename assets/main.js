@@ -119,13 +119,8 @@
     let ctx, W, H;
     const rand = rng(1991);
     const FH = 0.3;                       // altura de planta
-    let LINE, ACC, WARM, BGF, ROOF, ROOF2, INK;
-    const colors = () => {
-      [LINE, ACC, WARM, BGF, ROOF, ROOF2] = ["line", "accent", "warm", "wall", "roof", "roof2"].map((n) => token(c, "--city-" + n));
-      INK = +token(c, "--city-ink") || 1;
-    };
-    colors();
-    addEventListener("tema", () => { colors(); if (reduced) requestAnimationFrame(frame); });
+    const [LINE, ACC, WARM, BGF, ROOF, ROOF2] = ["line", "accent", "warm", "wall", "roof", "roof2"].map((n) => token(c, "--city-" + n));
+    const INK = +token(c, "--city-ink") || 1;
     const items = [], blocks = [];
     const BC = [-4.5, -1.5, 1.5, 4.5], BS = 2.4;
     let id = 1;
@@ -744,7 +739,6 @@
     }
 
     form.addEventListener("input", update);
-    addEventListener("tema", update);
     addEventListener("resize", () => { animStart = performance.now() - 2000; if (!anim) anim = requestAnimationFrame(draw); });
     update();
   })();
