@@ -12,35 +12,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=1d43dded" />
-  <link rel="stylesheet" href="assets/motion.css?v=1d43dded" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261227" />
+  <link rel="stylesheet" href="assets/motion.css?v=20261227" />
 </head>
 <body>
+  <a class="skip" href="#top">Saltar al contenido</a>
   <div class="cursor" aria-hidden="true"><span></span></div>
   <div class="noise" aria-hidden="true"></div>
 
   <div class="loader" id="loader" aria-hidden="true">
     <img class="loader__mark" src="assets/img/isotipo.png" alt="" width="120" height="120" />
     <div class="loader__bar"><span></span></div>
-    <div class="loader__txt mono">Cargando estructura <b id="loaderPct">0</b>%</div>
+    <div class="loader__txt mono">Cargando…</div>
   </div>
 
   <header class="nav" id="nav">
     <a href="#top" class="nav__logo" aria-label="Construcuatro, inicio">
       <img src="assets/img/logo-blanco.png" alt="construcuatro" width="141" height="25" />
     </a>
-    <nav class="nav__links" id="navLinks">
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
       <a href="#nosotros">Nosotros</a>
       <a href="#promociones">Promociones</a>
       <a href="#inmuebles">Inmuebles</a>
       <a href="#parking">Parking</a>
       <a href="#distribucion">Tu vivienda</a>
+      <a href="#contacto" class="nav__contact">Contacto</a>
     </nav>
     <a href="#contacto" class="btn btn--ghost nav__cta magnetic">Contacto</a>
-    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <!-- HERO -->
     <section class="hero">
       <canvas id="city" class="hero__canvas" aria-hidden="true"></canvas>
@@ -142,12 +144,13 @@
           <p class="label mono">[02] — Promociones</p>
           <h2 class="reveal">Viviendas en venta<br /><span class="muted">y obras realizadas.</span></h2>
         </div>
-        <div class="filters mono" role="tablist" aria-label="Filtrar promociones">
-          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Todas</button>
-          <button class="filter" data-filter="venta" role="tab" aria-selected="false">En venta</button>
-          <button class="filter" data-filter="obra" role="tab" aria-selected="false">Obras realizadas</button>
+        <div class="filters mono" role="group" aria-label="Filtrar promociones">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+          <button class="filter" type="button" data-filter="venta" aria-pressed="false">En venta</button>
+          <button class="filter" type="button" data-filter="obra" aria-pressed="false">Obras realizadas</button>
         </div>
       </div>
+      <p class="sr" id="filterStatus" role="status"></p>
       <div class="cards" id="cards"></div>
       <p class="source mono">Fotos e información: <a href="https://construcuatro.com/project-type/obras/" target="_blank" rel="noopener">construcuatro.com</a></p>
     </section>
@@ -192,12 +195,12 @@
           </ul>
         </div>
         <div class="tech__panel">
-          <div class="panel__photo"><img src="assets/img/parking.jpg" alt="Entrada del Parking Campolongo" loading="lazy" /></div>
+          <div class="panel__photo"><img src="assets/img/parking.jpg" alt="Entrada del Parking Campolongo" loading="lazy" width="1400" height="549" /></div>
           <div class="panel__head mono"><span class="dot"></span> Distribución de plazas · 3 plantas</div>
           <div class="panel__row">
-            <div class="gauge" data-value="350" data-max="718"><svg viewBox="0 0 120 120"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>350</b><em>Viviendas</em></div>
-            <div class="gauge" data-value="147" data-max="718"><svg viewBox="0 0 120 120"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>147</b><em>Vehículos grandes</em></div>
-            <div class="gauge" data-value="66" data-max="718"><svg viewBox="0 0 120 120"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>66</b><em>Industriales</em></div>
+            <div class="gauge" data-value="350" data-max="718"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>350</b><em>Viviendas</em></div>
+            <div class="gauge" data-value="147" data-max="718"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>147</b><em>Vehículos grandes</em></div>
+            <div class="gauge" data-value="66" data-max="718"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge__bg" cx="60" cy="60" r="50"/><circle class="gauge__fg" cx="60" cy="60" r="50"/></svg><b>66</b><em>Industriales</em></div>
           </div>
           <div class="plans">
             <div class="plan"><span class="mono">Abono noches</span><b>70 €<small>/mes</small></b><p>L–V de 16:00 a 8:00. Sáb., dom. y festivos 24 h.</p></div>
@@ -287,10 +290,10 @@
           </div>
         </div>
         <form class="contact__form" id="contactForm" novalidate>
-          <div class="field"><input id="f-name" name="name" required placeholder=" " autocomplete="name" /><label for="f-name">Nombre</label></div>
-          <div class="field"><input id="f-email" name="email" type="email" required placeholder=" " autocomplete="email" /><label for="f-email">Email</label></div>
+          <div class="field"><input id="f-name" name="name" required placeholder=" " autocomplete="name" aria-describedby="e-name" /><label for="f-name">Nombre</label><p class="field__error" id="e-name"></p></div>
+          <div class="field"><input id="f-email" name="email" type="email" required placeholder=" " autocomplete="email" spellcheck="false" aria-describedby="e-email" /><label for="f-email">Email</label><p class="field__error" id="e-email"></p></div>
           <div class="field">
-            <select id="f-interest" name="interest" required>
+            <select id="f-interest" name="interest" required aria-describedby="e-interest">
               <option value="" disabled selected hidden></option>
               <option>Edificio Góngora · Pontevedra</option>
               <option>Edificio Berceo · Pontevedra</option>
@@ -301,11 +304,13 @@
               <option>Otra consulta</option>
             </select>
             <label for="f-interest">Me interesa</label>
+            <p class="field__error" id="e-interest"></p>
           </div>
           <div class="field"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg">Mensaje (opcional)</label></div>
-          <label class="check"><input type="checkbox" required name="privacy" /><span>He leído y acepto la <a href="https://construcuatro.com/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
-          <button class="btn btn--solid btn--full magnetic" type="submit">Enviar consulta <i>→</i></button>
-          <p class="form__status mono" id="formStatus" role="status" aria-live="polite"></p>
+          <div class="consent"><label class="check"><input type="checkbox" required name="privacy" aria-describedby="e-privacy" /><span>He leído y acepto la <a href="https://construcuatro.com/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label><p class="field__error" id="e-privacy"></p></div>
+          <button class="btn btn--solid btn--full magnetic" type="submit">Escribir el correo <i>→</i></button>
+          <p class="form__hint">Se abrirá tu programa de correo con la consulta ya redactada para que la envíes.</p>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -320,7 +325,7 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=1d43dded" defer></script>
-  <script src="assets/motion.js?v=1d43dded" defer></script>
+  <script src="assets/main.js?v=20261227" defer></script>
+  <script src="assets/motion.js?v=20261227" defer></script>
 </body>
 </html>
