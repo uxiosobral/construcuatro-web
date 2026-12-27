@@ -4,7 +4,7 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
   const ACCENT = "#5cc8ff";
   const ACCENT2 = "#a9e4ff";
@@ -24,22 +24,17 @@
   /* ---------------- Loader ---------------- */
   document.body.classList.add("is-loading");
   const loader = $("#loader");
-  const pctEl = $("#loaderPct");
-  const bar = $(".loader__bar span");
-  let pct = 0;
-  const tick = () => {
-    pct = Math.min(100, pct + Math.random() * 18 + 6);
-    pctEl.textContent = Math.round(pct);
-    bar.style.width = pct + "%";
-    if (pct < 100) setTimeout(tick, reduced ? 0 : 90);
-    else setTimeout(() => {
-      loader.classList.add("is-done");
-      document.body.classList.remove("is-loading");
-      document.body.classList.add("is-ready");
-      setTimeout(() => loader.remove(), 1100);
-    }, 250);
+  let ready = false;
+  const start = () => {
+    if (ready) return; ready = true;
+    loader.classList.add("is-done");
+    document.body.classList.remove("is-loading");
+    document.body.classList.add("is-ready");
+    setTimeout(() => loader.remove(), 1100);
   };
-  tick();
+  // Se quita en cuanto están las letras; si tardan, no espera más de medio segundo
+  if (document.fonts) document.fonts.ready.then(start, start); else start();
+  setTimeout(start, 500);
 
   /* ---------------- Cursor + magnetic ---------------- */
   if (fine) {
@@ -88,15 +83,20 @@
 
   const burger = $("#burger");
   const links = $("#navLinks");
-  burger.addEventListener("click", () => {
-    const open = links.classList.toggle("is-open");
+  const setMenu = (open) => {
+    links.classList.toggle("is-open", open);
+    document.body.classList.toggle("is-menu", open);
+    $$("main, .footer").forEach((el) => (el.inert = open));   // el foco no sale del menú abierto
     burger.setAttribute("aria-expanded", open);
     burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+  burger.addEventListener("click", () => setMenu(!links.classList.contains("is-open")));
+  $$("a", links).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  $(".nav__logo").addEventListener("click", () => setMenu(false));
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && links.classList.contains("is-open")) { setMenu(false); burger.focus(); }
   });
-  $$("a", links).forEach((a) => a.addEventListener("click", () => {
-    links.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", "false");
-  }));
+  matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
   const navObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
@@ -172,9 +172,9 @@
     });
 
     let mx = 0, my = 0, tmx = 0, tmy = 0;
-    addEventListener("mousemove", (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; });
+    if (!reduced) addEventListener("mousemove", (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; });
     function resize() { ({ ctx, w: W, h: H } = fitCanvas(c)); }
-    resize(); addEventListener("resize", resize);
+    resize(); addEventListener("resize", () => { resize(); if (reduced) requestAnimationFrame(frame); });
     let visible = true;
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(c);
 
@@ -450,8 +450,8 @@
 
     const t0 = performance.now();
     function frame(now) {
-      requestAnimationFrame(frame);
-      if (!visible) return;
+      if (!reduced) requestAnimationFrame(frame);   // con menos movimiento, un solo dibujo fijo
+      if (!visible && !reduced) return;
       const t = (now - t0) / 1000;
       mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
       ctx.clearRect(0, 0, W, H);
@@ -486,7 +486,7 @@
         else if (b.type === "site") drawSite(b, t, e, a);
         else if (b.type === "crane") drawCrane(b, t, e, a);
       }
-      ctx.font = "10px JetBrains Mono, monospace";
+      ctx.font = "12px JetBrains Mono, monospace";
       for (const [b, h] of pins) {
         const p0 = P(b.cx, h + 0.2, b.cz), p1 = P(b.cx, h + 0.75, b.cz);
         ctx.strokeStyle = rgba(ACC, 0.7); ctx.beginPath(); seg(p0, p1); ctx.stroke();
@@ -533,9 +533,10 @@
 
   // Filters
   $$(".filter").forEach((btn) => btn.addEventListener("click", () => {
-    $$(".filter").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", b === btn); });
+    $$(".filter").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", b === btn); });
     const f = btn.dataset.filter;
-    $$(".card").forEach((c) => c.classList.toggle("is-filtered", f !== "all" && c.dataset.status !== f));
+    const shown = $$(".card").filter((c) => !(c.hidden = f !== "all" && c.dataset.status !== f));
+    $("#filterStatus").textContent = `${shown.length} promociones`;
   }));
 
   /* ---------------- Reveal / counters / gauges ---------------- */
@@ -665,13 +666,13 @@
         ctx.fillRect(r.x, r.y, r.w, r.h);
         ctx.strokeStyle = hexA(col, 0.75 * d);
         dashRect(ctx, r.x, r.y, r.w, r.h, d);
-        if (d > 0.6 && r.w > 52 && r.h > 34) {
+        if (d > 0.6 && r.w > 52 && r.h > 42) {
           ctx.globalAlpha = (d - 0.6) / 0.4;
-          ctx.fillStyle = "#eef4f8"; ctx.font = "500 12px Space Grotesk, sans-serif";
+          ctx.fillStyle = "#eef4f8"; ctx.font = "500 13px Space Grotesk, sans-serif";
           const nm = r.w < 110 ? r.name.replace("Dormitorio principal", "Dorm. ppal").replace("Dormitorio", "Dorm.").replace("Salón-cocina", "Salón") : r.name;
           ctx.fillText(nm, r.x + 10, r.y + 20);
-          ctx.fillStyle = "#7f97a8"; ctx.font = "10px JetBrains Mono, monospace";
-          ctx.fillText(r.m2 + " M²", r.x + 10, r.y + 34);
+          ctx.fillStyle = "#7f97a8"; ctx.font = "12px JetBrains Mono, monospace";
+          ctx.fillText(r.m2 + " M²", r.x + 10, r.y + 36);
           ctx.globalAlpha = 1;
         }
       });
@@ -683,12 +684,12 @@
         const ty = oy + ph + 8, th = h * 0.11;
         ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.strokeStyle = hexA(col, 0.6 * e);
         ctx.strokeRect(ox, ty, pw * 0.6, th); ctx.setLineDash([]);
-        ctx.fillStyle = hexA("#7f97a8", e); ctx.font = "10px JetBrains Mono, monospace";
+        ctx.fillStyle = hexA("#7f97a8", e); ctx.font = "12px JetBrains Mono, monospace";
         ctx.fillText("TERRAZA", ox + 10, ty + th / 2 + 4);
       }
       // extras
       let ex = ox + pw;
-      ctx.font = "10px JetBrains Mono, monospace";
+      ctx.font = "12px JetBrains Mono, monospace";
       ["garaje", "trastero"].filter((k) => state.extras.includes(k)).forEach((k) => {
         const label = k === "garaje" ? "+ GARAJE" : "+ TRASTERO";
         const tw = ctx.measureText(label).width + 16;
@@ -698,7 +699,7 @@
         ex -= 8;
       });
       // dimensions
-      ctx.fillStyle = "#7f97a8"; ctx.font = "10px JetBrains Mono, monospace";
+      ctx.fillStyle = "#7f97a8"; ctx.font = "12px JetBrains Mono, monospace";
       const side = Math.sqrt(state.area * ratio);
       ctx.fillText(side.toFixed(1) + " M", ox + pw / 2 - 16, oy - 10);
       ctx.save(); ctx.translate(ox - 10, oy + ph / 2 + 16); ctx.rotate(-Math.PI / 2);
@@ -730,22 +731,34 @@
   /* ---------------- Contacto ---------------- */
   const cf = $("#contactForm");
   const status = $("#formStatus");
+  const ERRORS = {
+    name: "Escribe tu nombre.",
+    email: "Escribe un email válido, por ejemplo nombre@correo.com.",
+    interest: "Elige qué te interesa.",
+    privacy: "Marca la casilla para aceptar la política de privacidad.",
+  };
+  const required = $$("[required]", cf);
+  const isValid = (el) => el.checkValidity() && (el.type === "checkbox" || el.value.trim() !== "");
+  const mark = (el, ok) => {
+    el.closest(".field, .consent").classList.toggle("is-error", !ok);
+    el.setAttribute("aria-invalid", !ok);
+    $("#e-" + el.name).textContent = ok ? "" : ERRORS[el.name];
+  };
+  required.forEach((el) => el.addEventListener("input", () => {
+    if (el.getAttribute("aria-invalid") === "true" && isValid(el)) mark(el, true);
+  }));
   cf.addEventListener("submit", (e) => {
     e.preventDefault();
-    let ok = true;
-    $$("input[required], select[required]", cf).forEach((el) => {
-      const valid = el.type === "checkbox" ? el.checked : el.checkValidity() && el.value.trim() !== "";
-      el.closest(".field")?.classList.toggle("is-error", !valid);
-      if (!valid) ok = false;
-    });
-    status.classList.toggle("is-error", !ok);
-    if (!ok) { status.textContent = "Revisa los campos marcados y acepta la política de privacidad."; return; }
-    const btn = $("button[type=submit]", cf);
-    btn.disabled = true; btn.firstChild.textContent = "Enviando… ";
-    // TODO: conectar con el backend / CRM. De momento se simula el envío.
-    setTimeout(() => {
-      status.textContent = "Formulario de demostración: todavía no envía datos. Escríbenos a info@construcuatro.com o llama al 986 851 480.";
-      cf.reset(); btn.disabled = false; btn.firstChild.textContent = "Enviar consulta ";
-    }, 900);
+    status.textContent = "";
+    required.forEach((el) => mark(el, isValid(el)));
+    const bad = required.find((el) => !isValid(el));
+    if (bad) { bad.focus(); return; }
+    // La web no tiene servidor: la consulta sale desde el correo del visitante
+    const fd = new FormData(cf), msg = fd.get("message").trim();
+    const body = [`Nombre: ${fd.get("name").trim()}`, `Email: ${fd.get("email").trim()}`, `Me interesa: ${fd.get("interest")}`];
+    if (msg) body.push("", msg);
+    location.href = "mailto:info@construcuatro.com?subject=" + encodeURIComponent("Consulta web: " + fd.get("interest")) +
+      "&body=" + encodeURIComponent(body.join("\r\n"));
+    status.textContent = "Falta un paso: pulsa enviar en tu programa de correo. Si no se ha abierto, escríbenos a info@construcuatro.com o llama al 986 851 480.";
   });
 })();
