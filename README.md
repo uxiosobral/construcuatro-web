@@ -10,6 +10,6 @@ Las páginas interiores (`obras/`, `inmuebles/`, `parking-campolongo/` y las leg
 
 ## Visor 3D (`visor/`)
 
-`visor/edificio-gongora/` enseña el Edificio Góngora en 3D con sus pisos libres, reservados y vendidos. Lee `contenido/edificios.json`: `"libre": true` marca un piso libre; si no lo está, se puede añadir `"estado": "reservado"` o `"vendido"`. En `visor/reservas.js` se puede conectar una hoja de cálculo publicada como CSV para actualizarlo sin tocar el código.
+`visor/edificio-gongora/` enseña el Edificio Góngora en 3D con sus pisos libres, reservados y vendidos. Lee `contenido/edificios.json`: `"libre": true` marca un piso libre; si no lo está, se puede añadir `"estado": "reservado"` o `"vendido"`. En `visor/reservas.js` se puede pegar el enlace de una hoja de Google para actualizarlo sin tocar el código.
 
 Es la única parte de la web que usa una librería (three.js, copiada en `visor/lib/`). El edificio se dibuja en `visor/edificio.js` con las medidas del plano publicado; las calles y edificios vecinos (`entorno.json`) salen de OpenStreetMap, IGN y Overture Maps.

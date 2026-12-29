@@ -1,7 +1,7 @@
 // De dónde sale el estado de cada piso.
-// Ahora: contenido/edificios.json, la misma lista que usa la web. "libre" manda; con "estado" se puede precisar
-// ("reservado" o "vendido"). Si se conecta una hoja de cálculo publicada como CSV, basta con poner aquí su dirección:
-// columnas "vivienda" (4B) y "estado" (libre, reservado o vendido).
+// Sin hoja: contenido/edificios.json, la misma lista que usa la web ("libre", y "estado" para "reservado" o "vendido").
+// Con hoja de Google: pegar aquí su enlace. Debe poder verla cualquiera con el enlace y tener las columnas
+// "Vivienda" (4B) y "Estado" (Libre, Reservado, Vendido o No disponible). No poner en ella datos de compradores.
 const HOJA = "";
 export const CADA = 30000; // milisegundos entre comprobaciones
 
@@ -20,11 +20,13 @@ export async function cargaEstados() {
     if (pisos[planta + letra]) Object.assign(pisos[planta + letra], { datos: v.datos, plano: "../../assets/docs/" + b.documentos.find((d) => d.titulo === "Planos").archivo });
   }
   if (HOJA) {
-    const r = await fetch(HOJA, { cache: "no-store" }); if (!r.ok) throw new Error("hoja " + r.status);
-    for (const l of (await r.text()).split(/\r?\n/).slice(1)) {
-      const [id, estado] = l.split(/[,;]/).map((s) => s.replace(/["ºª\s]/g, ""));
-      if (pisos[id?.toUpperCase()] && VALIDOS.includes(estado?.toLowerCase())) pisos[id.toUpperCase()].estado = estado.toLowerCase();
-    }
+    // Con la hoja conectada manda ella: lo que no diga libre, reservado o vendido sale como «No disponible»
+    const hoja = HOJA.match(/spreadsheets\/d\/([\w-]+)/), url = hoja ? `https://docs.google.com/spreadsheets/d/${hoja[1]}/gviz/tq?tqx=out:csv&headers=1` : HOJA;
+    const r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw new Error("hoja " + r.status);
+    const filas = (await r.text()).split(/\r?\n/).map((l) => l.split(/[,;]/).map((c) => c.replace(/["ºª\s]/g, "").toLowerCase()));
+    if (filas[0][0] !== "vivienda" || filas[0][1] !== "estado") throw new Error("la hoja no tiene las columnas vivienda y estado");
+    for (const p of Object.values(pisos)) p.estado = "ocupado";
+    for (const [id, estado] of filas.slice(1)) { const p = pisos[id?.toUpperCase()]; if (p && VALIDOS.includes(estado)) p.estado = estado; }
   }
   return { pisos };
 }
