@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edificio Góngora en 3D: pisos libres — Construcuatro</title>
+  <meta name="description" content="Gira alrededor del Edificio Góngora, en Pontevedra, y mira en 3D qué viviendas quedan libres." />
+  <meta name="theme-color" content="#dfeaf2" />
+  <meta property="og:title" content="Edificio Góngora en 3D: pisos libres — Construcuatro" />
+  <meta property="og:image" content="https://uxiosobral.github.io/construcuatro-web/assets/obras/edificio-gongora/01.webp" />
+  <link rel="icon" href="../../assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../visor.css?v=1" />
+</head>
+<body>
+  <div id="lienzo"><p class="aviso caja" id="aviso" role="status">Levantando el edificio…</p></div>
+  <button class="b volver" id="volver" hidden>Volver al edificio</button>
+
+  <header class="cab caja">
+    <a href="../../obras/edificio-gongora/" aria-label="Construcuatro, ficha del Edificio Góngora"><img src="../../assets/img/logo-azul.png" alt="construcuatro" width="141" height="25" /></a>
+    <h1>Edificio Góngora</h1>
+  </header>
+
+  <div class="mandos caja">
+    <div class="vistas" role="group" aria-label="Ver desde">
+      <button data-vista="esquina">Esquina</button><button data-vista="avenida">Avenida</button><button data-vista="peatonal">Peatonal</button><button data-vista="arriba">Arriba</button>
+    </div>
+    <div class="sol">
+      <label for="hora">Sol</label><input type="range" id="hora" min="8" max="21" step="0.25" value="17" /><output id="horaTxt" for="hora">17:00</output>
+      <span class="epoca" role="group" aria-label="Época del año"><button data-epoca="verano" aria-pressed="true">Verano</button><button data-epoca="invierno" aria-pressed="false">Invierno</button></span>
+    </div>
+  </div>
+
+  <aside class="panel caja" aria-label="Viviendas">
+    <h2 id="resumen">Viviendas</h2>
+    <p class="sub larga">Toca un piso aquí o en el edificio.</p>
+    <ul class="leyenda" id="leyenda"></ul>
+    <div class="pisos" id="pisos"></div>
+    <section class="ficha" id="ficha" aria-live="polite" hidden></section>
+    <p class="hora-dato" id="horaDato"></p>
+    <p class="creditos">Recreación orientativa. Entorno: © colaboradores de OpenStreetMap, IGN y Overture Maps</p>
+  </aside>
+  <script type="module" src="../visor.js?v=1"></script>
+</body>
+</html>

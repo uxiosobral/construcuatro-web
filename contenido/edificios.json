@@ -2,6 +2,7 @@
   "edificios": [
     {
       "ruta": "edificio-gongora",
+      "visor": true,
       "nombre": "Edificio Góngora",
       "ciudad": "Pontevedra",
       "estado": "venta",

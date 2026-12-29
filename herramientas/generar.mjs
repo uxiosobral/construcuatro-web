@@ -130,7 +130,7 @@ for (const b of edificios) {
         <p class="ficha__place">${esc(b.direccion || b.ciudad)}</p>
         <div class="ficha__actions">
           <a class="btn btn--solid" href="${ask(up, `${b.nombre} · ${b.ciudad}`)}">Pedir información <i>→</i></a>
-${b.documentos.map((d) => `          <a class="btn btn--ghost" href="${up}assets/docs/${esc(d.archivo)}" target="_blank" rel="noopener">${esc(d.titulo)} (PDF)</a>\n`).join("")}${b.mapa ? `          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=${b.mapa.join("%2C")}" target="_blank" rel="noopener">Cómo llegar ↗</a>\n` : ""}        </div>
+${b.visor ? `          <a class="btn btn--ghost" href="${up}visor/${b.ruta}/">Ver pisos en 3D</a>\n` : ""}${b.documentos.map((d) => `          <a class="btn btn--ghost" href="${up}assets/docs/${esc(d.archivo)}" target="_blank" rel="noopener">${esc(d.titulo)} (PDF)</a>\n`).join("")}${b.mapa ? `          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=${b.mapa.join("%2C")}" target="_blank" rel="noopener">Cómo llegar ↗</a>\n` : ""}        </div>
       </div>
       <div class="ficha__media">${mainPhoto(up, b.ruta, b.nombre, b.fotos[0])}</div>
     </div>${b.texto.length ? `
